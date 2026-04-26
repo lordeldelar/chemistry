@@ -1,0 +1,1577 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مرجع الكيمياء · ثانوية عامة 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    :root {
+      --bg-light: #fbfbf9;
+      --paper: #ffffff;
+      --ink: #1e2535;
+      --primary: #2563eb;
+      --primary-light: #3b82f6;
+      --accent-gold: #f59e0b;
+      --soft-border: #d1d9f0;
+      --muted: #4b5a8a;
+      --glass-bg: rgba(255, 255, 255, 0.65);
+      --dark-bg: #0a0e1a;
+      --dark-paper: #111827;
+      --dark-ink: #e2e8f8;
+      --neon-1: #2563eb;
+      --neon-2: #f59e0b;
+      --neon-3: #a78bfa;
+    }
+    body {
+      background: var(--bg-light);
+      color: var(--ink);
+      font-family: 'Cairo', sans-serif;
+      font-size: 17px;
+      line-height: 1.8;
+      overflow-x: hidden;
+      transition: background 0.3s, color 0.3s;
+    }
+    body.dark {
+      --bg-light: #0a0e1a;
+      --paper: #111827;
+      --ink: #e2e8f8;
+      --soft-border: #1e2a4a;
+      --muted: #7b8db0;
+      --glass-bg: rgba(17, 24, 39, 0.7);
+    }
+    h1, h2, h3, h4 { font-family: 'Tajawal', sans-serif; }
+
+    /* ========== Brand Bar ========== */
+    .brand-bar {
+      width: 100%;
+      background: #1ED6B1;  /* #080c1c;*/
+      padding: 16px 20px 12px;
+      text-align: center;
+      border-bottom: 1px solid rgba(59,130,246,0.25);
+    }
+    .brand-name {
+      font-family: 'Cairo', sans-serif;
+      font-size: clamp(26px, 7vw, 54px);
+      font-weight: 900;
+      letter-spacing: 8px;
+      display: inline-block;
+      background: linear-gradient(90deg, #2563eb, #3b82f6, #f59e0b, #a78bfa, #2563eb);
+      background-size: 300% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: brandShine 4s linear infinite;
+    }
+    .brand-line {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #f59e0b, #3b82f6, #a78bfa, transparent);
+      margin-top: 10px;
+      animation: lineGlow 2.5s ease-in-out infinite alternate;
+    }
+    @keyframes brandShine {
+      0% { background-position: 0% center; }
+      100% { background-position: 300% center; }
+    }
+    @keyframes lineGlow {
+      from { opacity: 0.4; }
+      to { opacity: 1; }
+    }
+
+    /* ========== الغلاف ========== */
+    .cover {
+      min-height: 85vh;
+      background: linear-gradient(145deg, #080c2a 0%, #0a1e3a 60%, #0d0a1e 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: 60px 20px;
+      box-shadow: inset 0 -80px 80px -40px rgba(0,0,0,0.5);
+    }
+    .cover-grid {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle at 30% 40%, rgba(37,99,235,0.12) 0%, transparent 30%),
+                        radial-gradient(circle at 80% 70%, rgba(167,139,250,0.10) 0%, transparent 40%),
+                        radial-gradient(circle at 60% 20%, rgba(245,158,11,0.08) 0%, transparent 25%);
+    }
+    .cover-badge {
+      border: 1px solid rgba(245,158,11,0.6);
+      padding: 6px 22px;
+      font-size: 13px;
+      letter-spacing: 3px;
+      color: var(--accent-gold);
+      margin-bottom: 30px;
+      font-weight: 600;
+      background: rgba(0,0,0,0.2);
+      backdrop-filter: blur(4px);
+      border-radius: 40px;
+    }
+    .cover-title {
+      font-size: clamp(6px, 13vw, 10px);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.1;
+      text-align: center;
+    }
+    .cover-title .blue { color:#60a5fa;}
+    .cover-title .purple { color:#a78bfa;} 
+    .cover-title .gold { color:#00FF1F;}
+    .cover-title .small {
+      font-size: clamp(15px, 3.5vw, 30px);
+      font-weight: 300;
+      color: rgba(255,255,255,0.55);
+      display: block;
+      letter-spacing: 3px;
+      margin-top: 15px;
+    }
+
+    /* ========== الشريط العلوي ========== */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      background: #1ED6B1;  /*var(--glass-bg);*/
+      backdrop-filter: blur(12px);
+      padding: 12px 24px;
+      border-bottom: 1px solid var(--soft-border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .search-wrapper { display: flex; gap: 8px; flex: 2 1 280px; }
+    #searchInput {
+      flex: 1; padding: 10px 18px; border: 2px solid var(--soft-border); border-radius: 60px;
+      font-family: 'Cairo', sans-serif; font-size: 15px; background: var(--paper); color: var(--ink);
+    }
+    #searchInput:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 0 3px rgba(37,99,235,0.2); }
+    #searchBtn {
+      background: var(--primary); color: white; border: none; border-radius: 60px; padding: 0 22px;
+      font-weight: 700; font-size: 15px; cursor: pointer; transition: 0.2s;
+    }
+    #searchBtn:hover { background: #1d4ed8; transform: scale(0.97); }
+    .dark-toggle {
+      background: var(--primary-light); color: white; border: none; border-radius: 60px; padding: 8px 20px;
+      font-weight: 700; font-size: 14px; cursor: pointer; display: flex; align-items: center; gap: 8px;
+      margin-right: 12px;
+    }
+    .dark-toggle:hover { background: #2563eb; transform: scale(0.97); }
+    .search-results {
+      max-height: 250px; overflow-y: auto; background: var(--paper); border-radius: 24px; margin-top: 8px;
+      padding: 8px; box-shadow: 0 15px 30px -10px rgba(0,0,0,0.1); list-style: none; display: none;
+      position: absolute; width: 100%; z-index: 60;
+    }
+    .search-results li { padding: 10px 16px; border-radius: 40px; cursor: pointer; }
+    .search-results li:hover { background: var(--primary-light); color: white; }
+
+    /* ========== شريط التقدم ========== */
+    .progress-container { width: 100%; height: 5px; background: var(--soft-border); }
+    .progress-bar {
+      height: 5px; background: linear-gradient(90deg, var(--primary), var(--accent-gold), var(--purple-chapter, #a78bfa));
+      width: 0%; transition: width 0.1s;
+    }
+
+    /* ========== الفهرس ========== */
+    .toc-wrap { background: var(--dark-bg); padding: 30px 20px; }
+    .toc-title { color: var(--accent-gold); font-weight: 700; letter-spacing: 4px; margin-bottom: 20px; font-size: 18px; text-align: center; }
+    .cards-gallery { display: flex; flex-wrap: wrap; gap: 15px 25px; list-style: none; max-width: 1100px; margin: 0 auto; justify-content: center; }
+    .cards-gallery a {
+      color: #b0c4d9; text-decoration: none; font-size: 16px; font-weight: 600; padding: 10px 20px;
+      border-radius: 60px; background: rgba(255,255,255,0.05); border: 1.5px solid transparent;
+      display: inline-flex; align-items: center; gap: 10px; backdrop-filter: blur(4px); position: relative; overflow: hidden;
+    }
+    .cards-gallery a::before {
+      content: ''; position: absolute; top: -2px; left: -2px; right: -2px; bottom: -2px;
+      background: linear-gradient(45deg, var(--neon-1), var(--neon-2), var(--neon-3), var(--neon-1));
+      background-size: 300% 300%; border-radius: 60px; z-index: -1; opacity: 0; transition: opacity 0.3s;
+      animation: neonMove 3s linear infinite;
+    }
+    .cards-gallery a:hover::before { opacity: 1; }
+    .cards-gallery a:hover { color: white; transform: translateY(-3px) scale(1.02); box-shadow: 0 10px 20px -5px rgba(0,0,0,0.3); }
+    @keyframes neonMove {
+      0% { background-position: 0% 0%; }
+      50% { background-position: 100% 100%; }
+      100% { background-position: 0% 0%; }
+    }
+
+    /* ========== الحاوية الرئيسية ========== */
+    .container { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+    .chapter { padding: 70px 0 40px; border-bottom: 1px solid var(--soft-border); }
+    .chapter.visible { opacity: 1; transform: translateY(0); }
+
+    .chapter-header { display: flex; align-items: center; gap: 15px; margin-bottom: 30px; }
+    .chapter-icon {
+      font-size: 48px; background: var(--glass-bg); width: 80px; height: 80px; border-radius: 30px;
+      display: flex; align-items: center; justify-content: center; backdrop-filter: blur(8px);
+      border: 1px solid var(--soft-border); transition: all 0.4s; animation: softPulse 3s infinite; position: relative;
+    }
+    .chapter-icon::before {
+      content: ''; position: absolute; top: -3px; left: -3px; right: -3px; bottom: -3px;
+      background: linear-gradient(45deg, var(--neon-1), var(--neon-2), var(--neon-3));
+      background-size: 200% 200%; border-radius: 33px; z-index: -1; opacity: 0; transition: opacity 0.3s;
+      animation: neonMove 3s linear infinite;
+    }
+    .chapter-icon:hover::before { opacity: 1; }
+    .chapter-icon:hover { transform: rotate(5deg) scale(1.1); border-color: transparent; }
+    @keyframes softPulse {
+      0%,100% { box-shadow: 0 0 0 0 rgba(37,99,235,0.2); }
+      50% { box-shadow: 0 0 0 12px rgba(37,99,235,0); }
+    }
+    .chapter-title { font-size: 38px; font-weight: 800; }
+
+    /* ========== بطاقات ========== */
+    .bio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 30px 0; }
+    .bio-card {
+      background: var(--paper); color: var(--ink); border-radius: 32px; padding: 24px;
+      border: 1px solid var(--soft-border); backdrop-filter: blur(8px); position: relative;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .bio-card:hover { transform: translateY(-6px); box-shadow: 0 25px 30px -12px rgba(0,0,0,0.15); }
+    .bio-card::before {
+      content: ''; position: absolute; top: -3px; left: -3px; right: -3px; bottom: -3px;
+      background: linear-gradient(45deg, var(--neon-1), var(--neon-2), var(--neon-3), var(--neon-1));
+      background-size: 300% 300%; border-radius: 35px; z-index: -1; opacity: 0; transition: opacity 0.4s;
+      animation: neonMove 3s linear infinite;
+    }
+    .bio-card:hover::before { opacity: 1; }
+    .bio-card h4 { margin-bottom: 10px; color: var(--primary); }
+    .bio-card ul { padding-right: 18px; }
+    .bio-card li { margin-bottom: 4px; }
+
+    .pullquote {
+      border-right: 8px solid var(--primary); padding: 18px 30px; margin: 35px 0;
+      background: rgba(37,99,235,0.06); border-radius: 0 60px 60px 0; font-weight: 600; font-size: 18px;
+    }
+    .table-bio { width: 100%; border-collapse: collapse; margin: 30px 0; background: var(--paper); border-radius: 24px; overflow: hidden; }
+    .table-bio th { background: var(--primary); color: white; padding: 16px 18px; text-align: right; }
+    .table-bio td { padding: 14px 18px; border-bottom: 1px solid var(--soft-border); }
+    .table-bio tr:last-child td { border-bottom: none; }
+
+    /* ========== قسم الاختبار ========== */
+    .quiz-section {
+      background: var(--paper); border-radius: 40px; padding: 28px 30px; margin: 40px 0;
+      border: 1px solid var(--soft-border); box-shadow: 0 15px 25px -10px rgba(0,0,0,0.05);
+    }
+    .quiz-question { font-weight: 700; margin: 20px 0 10px; }
+    .quiz-options label {
+      display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: var(--bg-light);
+      border-radius: 60px; margin-bottom: 8px; cursor: pointer; transition: 0.2s; border: 1px solid var(--soft-border);
+    }
+    .quiz-options label:hover { background: var(--primary-light); color: white; transform: translateX(-6px); }
+    .quiz-feedback { margin-top: 15px; font-weight: 600; color: var(--primary); font-size: 18px; }
+
+    .ztona-box {
+      background: linear-gradient(135deg, rgba(245,158,11,0.08), rgba(167,139,250,0.08));
+      padding: 24px 30px; border-radius: 40px; margin: 30px 0; border-right: 6px solid var(--accent-gold); position: relative;
+      line-height: 2.1;
+    }
+    .ztona-box::before {
+      content: ''; position: absolute; top: -3px; left: -3px; right: -3px; bottom: -3px;
+      background: linear-gradient(45deg, var(--neon-1), var(--neon-2), var(--neon-3));
+      background-size: 200% 200%; border-radius: 43px; z-index: -1; opacity: 0.5; animation: neonMove 3s linear infinite;
+    }
+
+    /* ========== مربع الفورمولا ========== */
+    .formula-box {
+      background: linear-gradient(135deg, #080c2a, #0a1e3a);
+      color: #e2e8ff;
+      padding: 24px 30px;
+      border-radius: 24px;
+      margin: 20px 0;
+      text-align: center;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      border: 1px solid rgba(59,130,246,0.3);
+      box-shadow: 0 0 30px rgba(37,99,235,0.1);
+    }
+
+    /* ========== الفوتر ========== */
+    .footer-main { background: #050810; border-top: 3px solid var(--accent-gold); padding: 48px 24px 28px; margin-top: 40px; }
+    .footer-inner { max-width: 900px; margin: 0 auto; text-align: center; }
+    .footer-brand-name {
+      font-family: 'Cairo', sans-serif; font-size: 42px; font-weight: 900; letter-spacing: 6px;
+      background: linear-gradient(90deg, #60a5fa, #fbbf24, #a78bfa, #60a5fa); background-size: 300% auto;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: brandShine 4s linear infinite; display: inline-block;
+    }
+    .footer-tagline { color: #7f8fb0; margin-bottom: 20px; }
+    .footer-divider { height: 1px; background: linear-gradient(90deg, transparent, #60a5fa, transparent); margin: 28px 0; }
+    .footer-buttons { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
+    .footer-btn {
+      background: #111827; color: white; padding: 12px 28px; border-radius: 60px; text-decoration: none;
+      font-weight: 700; display: inline-flex; align-items: center; gap: 10px; transition: 0.3s; border: 1px solid transparent;
+    }
+    .footer-btn:hover { background: var(--primary); transform: translateY(-4px) scale(1.02); border-color: var(--accent-gold); }
+    .footer-copy { color: #a0aec0; margin-top: 30px; font-size: 14px; }
+
+    /* ========== تجاوب ========== */
+    @media (max-width: 640px) {
+      .bio-grid { grid-template-columns: 1fr; }
+      .chapter-title { font-size: 26px; }
+      .cover-title { font-size: clamp(44px, 12vw, 80px); }
+      .quiz-section { padding: 20px 16px; }
+      .ztona-box { padding: 18px 20px; }
+      .top-bar { padding: 10px 14px; }
+      .dark-toggle { padding: 8px 14px; font-size: 13px; }
+      .table-bio { font-size: 14px; }
+      .table-bio th, .table-bio td { padding: 10px 12px; }
+    }
+    @media (max-width: 480px) {
+      .chapter-header { flex-direction: column; align-items: flex-start; }
+      .chapter-icon { width: 60px; height: 60px; font-size: 32px; }
+    }
+
+            /* حاوية الهيدر الأساسية */
+.custom-header {
+  background-color: #1e2a4a;
+    display: flex;
+    justify-content: space-between; /* لتوزيع الصور على الأطراف والنص في المنتصف */
+    align-items: center;
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* حاوية الصورة والنص اللي تحتها */
+.image-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px; /* المسافة بين الصورة والكلام */
+}
+/* تنسيق الصورة الدائرية */
+.rotating-img {
+  background-color: #1e2a4a;
+    width: 90px; 
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #00fbff; /* اللون النيون */
+    box-shadow: 0 0 15px #00fbff;
+    animation: spin 10s linear infinite;
+    cursor: pointer;
+}
+
+/* حركة الدوران */
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* تنسيق الجملة تحت الصورة */
+.img-caption {
+    color: #000000;
+    font-size: 14px;
+    font-weight: bold;
+}
+.animated-text {
+    /* الألوان اللي هتتحرك داخل النص */
+    background: linear-gradient(to right, #00fbff, #FF0000, #108007, #ffff00 , #00fbff);
+    background-size: 500% auto; /* تكبير الخلفية عشان الحركة تظهر */
+    
+    /* جعل الخلفية تظهر فقط داخل الحروف */
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent; /* إخفاء لون النص الأصلي */
+    font-size: 33px;
+    font-weight: bold;
+    display: inline-block;
+    
+    /* استدعاء حركة الألوان */
+    animation: flow-colors 4s linear infinite;
+}
+
+/* تعريف حركة الألوان (تحريك الخلفية) */
+@keyframes flow-colors {
+    0% { background-position: 0% center; }
+    100% { background-position: 300% center; }
+}
+
+
+
+/* الكلمه الى تحت الصوره  */
+ .animated-text-2 {
+    /* الألوان اللي هتتحرك داخل النص */
+    background: linear-gradient(to right, #00fbff, #FF0000, #108007, #ffff00 , #00fbff);
+    background-size: 300% auto; /* تكبير الخلفية عشان الحركة تظهر */
+    
+    /* جعل الخلفية تظهر فقط داخل الحروف */
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent; /* إخفاء لون النص الأصلي */
+    font-weight: bold;
+    display: inline-block;
+    
+    /* استدعاء حركة الألوان */
+    animation: flow-colors 4s linear infinite;
+}
+
+/* تعريف حركة الألوان (تحريك الخلفية) */
+@keyframes flow-colors {
+    0% { background-position: 0% center; }
+    100% { background-position: 300% center; }
+} 
+  </style>
+</head>
+<body>
+
+  <div class="custom-header">
+    
+    <div class="image-group">
+        <img src="https://files.catbox.moe/vhspzu.jpg" class="rotating-img" onclick="playMySound('sound1')">
+        <span class="animated-text-2">I am 『 Ḷ.Ö.Ṛ.Ḋ 』</span>
+    </div>
+
+  <div style="text-align: center;"><br>
+    <h2 class="animated-text">『 ÄḶ.ḊЁḶṚ 』</h2>
+    <h2 class="animated-text" style="display: block;">&</h2>
+    <h2 class="animated-text">『 Ḷ.Ö.Ṛ.Ḋ 』</h2>
+</div>
+    <div class="image-group">
+        <img src="https://files.catbox.moe/ishu2f.jpg" class="rotating-img" onclick="playMySound('sound2')">
+        <span class="animated-text-2">I am 『 ÄḶ.ḊЁḶṚ 』</span>
+    </div>
+
+</div>
+<audio id="sound1" src="https://files.catbox.moe/q48v62.aac"></audio>
+<audio id="sound2" src="https://files.catbox.moe/q48v62.aac"></audio>
+<div class="cover">
+  <div class="cover-grid"></div>
+  <div class="cover-badge">⚗️ مًرجّعٌ آلَكِيَمِيَآء · ثًآنِوٌيَهّ عٌآمًهّ 2026</div>
+  <h1 class="cover-title">
+    <span class="blue">آلُكِيَـــمِيَـآء</span>
+    <hr style="border-color:rgba(255,255,255,0.1);margin:12px 0;">
+    <span class="purple">𝐶𝒽𝑒𝑚𝑖𝑠𝑡𝑟𝑦</span>
+    <span class="small">
+      .آلَعٌنِآصّ آلَآنِتٌقُآلَيَةّ  
+      · آلُكيَميَآء آلُكهربيَہ
+      · آلُآتٌزآنْ آلُآيَۆنيَ
+      · آلُتٌحليَلُ آلُكِيَميَآئي
+    </span>
+  </h1>
+</div>
+
+<div class="top-bar">
+  <div style="display: flex; flex:1; align-items: center; gap: 10px; flex-wrap: wrap;">
+    <div style="position: relative; flex:3;">
+      <div class="search-wrapper">
+        <input type="text" id="searchInput" placeholder="ابحث عن أي مصطلح... (اتزان، pH، فاراداي، كيمياء كهربية...)" />
+        <button id="searchBtn">🔍 بًحًــثً</button>
+      </div>
+      <ul class="search-results" id="searchResults"></ul>
+    </div>
+    <button class="dark-toggle" id="darkModeToggle">🌙 وٌضعٌ لَيَلَيَ</button>
+  </div>
+</div>
+
+<div class="progress-container"><div class="progress-bar" id="progressBar"></div></div>
+
+<div class="toc-wrap">
+  <div class="container">
+    <div class="toc-title">📃 فَہرس آلُآبْۆآبْ</div>
+    <ul class="cards-gallery">
+      <li><a href="#ooo" style="border-left: 6px solid #fbbf24;">⚡ آلَبًآبً آلَآوٌلَ _آلَعٌنِآصّر آلَتٌنِتٌقُآلَيَهّ </a></li>
+      <li><a href="#pppp" style="border-left: 6px solid #a78bfa;">آلَبًآبً آلَتٌآنِيَ َ_آلَتٌحًلَيَلَ آلَکْيَمًيَآئيَ </a></li>
+      <li><a href="#ch1" style="border-left: 6px solid #60a5fa;">🧪 آلَبًآبً آلَثًآلَثً _آلَآتٌزٍآنِ آلَکْيمآئيَ</a></li>
+      <li><a href="#ch2" style="border-left: 6px solid #fbbf24;">⚡ آلَبًآبً آلَرآبًعٌ آلَکْيَمًيَآء آلَکْهّربًيَهّ </a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ========== الباب الأول: العناصر الانتقالية (Transition Elements) ========== -->
+<section class="chapter" id="ch-transition">
+  <div class="chapter-header">
+    <div class="chapter-icon">🧲</div>
+    <h2 class="chapter-title" style="color: #10b981;">آلُبْآبْ آلُأۆلَ · آلُعَنٌآصٌر آلُآنٌتٌقُآلَيَهّ (آلُفِلَزآتْ آلُآنٌتٌقُآلَيَهّ)</h2>
+  </div>
+
+  <div class="pullquote" id="ooo">
+    🧲 العناصر الانتقالية هي فلزات المجموعات (3) إلى (12) في الجدول الدوري. تتميز بوجود إلكترونات في المستوى الفرعي (d)، مما يمنحها خواصاً فريدة مثل: الأيونات الملونة، النشاط التحفيزي، الحالات المتعددة للتأكسد، والخواص المغناطيسية.
+  </div>
+
+  <!-- ========== القسم الأول: الخواص العامة ========== -->
+  <h3>📌 أولاً: آلُخُۆآصّ آلُعٌآمُهّ لِلَعَنٌآصٌر آلُآنٌتٌقُآلَيَهّ</h3>
+  
+  <h4>🔹 1. آلُکتُلَهّ آلُذَرَيَهّ وَنِصًفُ آلُقُطُر (آلُحَجَمً آلُذَرَيَ)</h4>
+  <div class="bio-grid">
+    <div class="bio-card">
+      <h4>📊 آلُکتُلَهّ آلُذَرَيَهّ</h4>
+      <p>تزداد الكتلة الذرية بزيادة العدد الذري، لكن هناك <strong>شذوذ عند عنصر النيكل (Ni)</strong> بسبب وجود 5 نظائر مستقرة له، مما يجعل المتوسط الحسابي للكتلة أقل مما هو متوقع.</p>
+    </div>
+    <div class="bio-card">
+      <h4>📐 نِصًفُ آلُقُطُر (آلُثُبُآتُ آلُنِسًبَيَ)</h4>
+      <p>يُلاحظ ثبات نسبي في أنصاف أقطار الذرات من <strong>الكروم (Cr) حتى النحاس (Cu)</strong>.</p>
+      <p><strong>السبب:</strong> وجود عاملين متضادين:<br>
+      • زيادة شحنة النواة الفعالة (تقلل الحجم).<br>
+      • زيادة التنافر بين إلكترونات المستوى (d) (تزيد الحجم).</p>
+      <p><strong>النتيجة:</strong> هذا الثبات يجعلها مناسبة لصناعة <strong>السبائك الاستبدالية</strong>.</p>
+    </div>
+  </div>
+
+  <h4>🔹 2. آلُخُآصّ آلُفِلَزَيَهّ (آلُقُوَهّ وَلآلُصّڵآبُهّ)</h4>
+  <div class="bio-grid">
+    <div class="bio-card">
+      <h4>⚙️ آلُقُوَهّ وَلآلُصّڵآبُهّ</h4>
+      <p>درجات انصهارها وغليانها مرتفعة جداً.</p>
+      <p><strong>السبب:</strong> قوة الرابطة الفلزية الناتجة عن اشتراك إلكترونات (d<sup>3</sup>) في تكوين هذه الرابطة، مما يزيد من تماسك الذرات.</p>
+      <p>مثال: <strong>التيتانيوم (Ti)</strong> شديد الصلابة كالصلب ولكنه أقل منه كثافة.</p>
+    </div>
+  </div>
+
+  <h4>🔹 3. آلُخُۆآصّ آلُمَغٌنِآطِيسَيَهّ (مُہمّ جًدآ)</h4>
+  <div class="bio-grid">
+    <div class="bio-card">
+      <h4>🧲 آلُپآړآمَغٌنِآطِيسَيَهّ (Paramagnetic)</h4>
+      <p>تظهر في المواد التي تحتوي على <strong>إلكترونات مفردة</strong> في أوربيتالاتها. تنجذب للمجال المغناطيسي الخارجي.</p>
+      <div class="formula-box" style="font-size:14px; margin-top:10px;">
+        مثال: Fe³⁺ (توزيعه: [Ar] 3d⁵) → 5 إلكترونات مفردة → عزم مغناطيسي عالي
+      </div>
+    </div>
+    <div class="bio-card">
+      <h4>🧲 آلُدَايَامَغٌنِآطِيسَيَهّ (Diamagnetic)</h4>
+      <p>تظهر عندما تكون <strong>جميع الإلكترونات في حالة ازدواج</strong>. تتنافر مع المجال المغناطيسي الخارجي.</p>
+      <div class="formula-box" style="font-size:14px; margin-top:10px;">
+        مثال: Zn²⁺ (توزيعه: [Ar] 3d¹⁰) → لا توجد إلكترونات مفردة
+      </div>
+    </div>
+  </div>
+  <div class="pullquote" style="border-color:#10b981;">
+    💡 <strong>العزم المغناطيسي:</strong> هو رقم يُستدل منه على عدد الإلكترونات المفردة؛ فكلما زاد عدد الإلكترونات المفردة، زاد العزم المغناطيسي.
+  </div>
+
+  <h4>🔹 4. آلُنِشَآطُ آلُتَّحَفُيِزَيَ (آلُتَّحَفُيِز)</h4>
+  <div class="bio-grid">
+    <div class="bio-card">
+      <h4>⚗️ تعبير العناصر الانتقالية كحفازات</h4>
+      <p><strong>السبب:</strong> استخدام إلكترونات (d<sup>3</sup>) في تكوين روابط مع جزيئات المواد المتفاعلة على سطح الفلز، مما يؤدي إلى زيادة تركيز المتفاعلات وإضعاف الروابط بين ذراتها، وبالتالي تقليل طاقة التنشيط وزيادة سرعة التفاعل.</p>
+    </div>
+    <div class="bio-card">
+      <h4>🔬 أمثلة تطبيقية</h4>
+      <ul>
+        <li><strong>الحديد (Fe):</strong> طريقة هابر-بوش لتحضير الأمونيا (NH₃).</li>
+        <li><strong>خامس أكسيد الفاناديوم (V₂O₅):</strong> تحضير حمض الكبريتيك بطريقة التلامس.</li>
+        <li><strong>النيكل (Ni):</strong> حفاز في هدرجة الزيوت.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h4>🔹 5. آلُألَوَآنَ آلُأيُونَآتْ (تلوين المحاليل)</h4>
+  <div class="bio-grid">
+    <div class="bio-card">
+      <h4>🎨 سبب التلون</h4>
+      <p>وجود <strong>إلكترونات مفردة</strong> في المستوى الفرعي (d). عندما يسقط الضوء الأبيض، تمتص الإلكترونات طاقة معينة لكي تنتقل إلى مستوى أعلى، ونحن نرى <strong>اللون المتمم</strong> للون الذي تم امتصاصه.</p>
+    </div>
+    <div class="bio-card">
+      <h4>📜 قاعدة ذهنية</h4>
+      <ul>
+        <li><strong>إذا كان d⁰ أو d¹⁰:</strong> لا توجد إلكترونات مفردة → المركب <strong>غير ملون</strong>.</li>
+        <li><strong>إذا كان d¹ إلى d⁹:</strong> يوجد إلكترونات مفردة → المركب <strong>ملون</strong> غالباً.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="ztona-box">
+    <strong>🧲 زتونة الخواص العامة (حفظ سريع):</strong><br>
+    • الكتلة الذرية: تزداد (شذوذ عند Ni).<br>
+    • نصف القطر: ثبات نسبي من Cr إلى Cu.<br>
+    • درجات الانصهار: مرتفعة بسبب الرابطة الفلزية القوية.<br>
+    • بارامغناطيسية: وجود إلكترونات مفردة (تنجذب للمجال).<br>
+    • دايمغناطيسية: كل الإلكترونات مزدوجة (تتنافر مع المجال).<br>
+    • الحفز: بسبب إلكترونات (d) المتاحة للتفاعل.<br>
+    • الألوان: بسبب وجود إلكترونات مفردة في مستوى (d).
+  </div>
+
+  <!-- ========== القسم الثاني: التوزيع الإلكتروني وحالات التأكسد ========== -->
+  <h3>📌 ثانياً: آلُتَّۆزُيَعً آلُإلَکْتِرۆنِيَ وِحُآلَآتْ آلُتَّأکْسُدْ</h3>
+
+  <h4>🔹 1. آلُقُوَآعِدْ آلُأسًآسَيَهّ لِلَتَّۆزُيَعً</h4>
+  <div class="bio-grid">
+    <div class="bio-card">
+      <h4>📝 آلسًآسً</h4>
+      <p>عند توزيع عناصر السلسلة الانتقالية الأولى (من السكانديوم Sc رقم 21 إلى الخارصين Zn رقم 30):</p>
+      <ul>
+        <li>يُستخدم الغاز الخامل <strong>الأرجون (Ar)</strong> كأساس (\(_{18}^{40}\text{Ar}\)).</li>
+        <li>يتم ملء المستوى الفرعي <strong>(3d)</strong> ثم المستوى <strong>(4s)</strong>.</li>
+      </ul>
+      <div class="formula-box" style="font-size:15px;">
+        القاعدة العامة: [Ar] 4s² 3dⁿ
+      </div>
+    </div>
+  </div>
+
+  <h4>🔹 2. آلُحًآلَآتْ آلُشَّآذَّهّ (أهم أسئلة الامتحان)</h4>
+  <div class="bio-grid">
+    <div class="bio-card">
+      <h4>⚡ آلُکْرۆم (Chromium - Cr)</h4>
+      <p><strong>التوزيع المتوقع:</strong> [Ar] 4s² 3d⁴</p>
+      <p><strong>التوزيع الفعلي:</strong> [Ar] 4s¹ 3d⁵</p>
+      <p><strong>السبب:</strong> يصبح المستوى الفرعي (d) <strong>نصف ممتلئ</strong> (3d⁵)، مما يمنح الذرة استقراراً أكبر.</p>
+      <div class="formula-box" style="font-size:14px; background:#1e3a2f;">
+        Cr (24): [Ar] 4s¹ 3d⁵
+      </div>
+    </div>
+    <div class="bio-card">
+      <h4>⚡ آلُنِحًآسً (Copper - Cu)</h4>
+      <p><strong>التوزيع المتوقع:</strong> [Ar] 4s² 3d⁹</p>
+      <p><strong>التوزيع الفعلي:</strong> [Ar] 4s¹ 3d¹⁰</p>
+      <p><strong>السبب:</strong> يصبح المستوى الفرعي (d) <strong>ممتلئ بالكامل</strong> (3d¹⁰)، مما يمنح الذرة استقراراً أكبر.</p>
+      <div class="formula-box" style="font-size:14px; background:#1e3a2f;">
+        Cu (29): [Ar] 4s¹ 3d¹⁰
+      </div>
+    </div>
+  </div>
+
+  <h4>🔹 3. توزيع الأيونات (قاعدة الفقد)</h4>
+  <div class="pullquote" style="border-color:#f59e0b;">
+    🔑 <strong>القاعدة الذهبية:</strong> يتم فقد الإلكترونات أولاً من <strong>المستوى الفرعي (4s)</strong> ثم من المستوى (3d).
+  </div>
+  <div class="bio-grid">
+    <div class="bio-card">
+      <h4>🧪 مثال: أيون الحديد II (Fe²⁺)</h4>
+      <p><strong>ذرة الحديد (Fe):</strong> [Ar] 4s² 3d⁶</p>
+      <p><strong>أيون Fe²⁺:</strong> [Ar] 3d⁶ (يفقد إلكتروني 4s أولاً)</p>
+    </div>
+    <div class="bio-card">
+      <h4>🧪 مثال: أيون الحديد III (Fe³⁺)</h4>
+      <p><strong>ذرة الحديد (Fe):</strong> [Ar] 4s² 3d⁶</p>
+      <p><strong>أيون Fe³⁺:</strong> [Ar] 3d⁵ (يفقد 2 من 4s + 1 من 3d)</p>
+    </div>
+  </div>
+
+  <div class="ztona-box">
+    <strong>⚡ زتونة التوزيع الإلكتروني:</strong><br>
+    • التوزيع العام: [Ar] 4s² 3dⁿ.<br>
+    • الشذوذ: الكروم ([Ar] 4s¹ 3d⁵) والنحاس ([Ar] 4s¹ 3d¹⁰).<br>
+    • عند تكوين الأيونات: نفقد من (4s) أولاً ثم (3d).<br>
+    • السبب في الشذوذ: نصف امتلاء أو امتلاء كامل لمستوى (d) يمنح استقراراً إضافياً.
+  </div>
+
+  <!-- ========== القسم الثالث: السبائك ========== -->
+  <h3>📌 ثالثاً: سَبًآئِکْ آلُعَنٌآصٌر آلُآنٌتٌقُآلَيَهّ</h3>
+
+  <div class="pullquote">
+    🛠️ السبيكة: هي مادة تتكون من فلزين أو أكثر، أو فلز وعناصر غير فلزية (مثل الكربون). الهدف منها هو تحسين خواص الفلز لتناسب الاستخدامات الصناعية.
+  </div>
+
+  <div class="bio-grid">
+    <div class="bio-card">
+      <h4>🔩 آلُسَبًکْة آلُإنٌتِشَآرَيَهّ (Interstitial Alloy)</h4>
+      <p>تحدث عندما توضع ذرات عنصر <strong>أصغر حجماً</strong> في المسافات الفراغية للشبكة البلورية لفلز آخر (أكبر حجماً).</p>
+      <p><strong>الهدف:</strong> ذرات العنصر الصغير تمنع انزلاق طبقات الفلز الأصلي فوق بعضها عند الطرق عليها، مما يزيد من <strong>الصلابة</strong> ويقلل من <strong>قابلية الطرق والسحب</strong>.</p>
+      <p><strong>مثال:</strong> سبيكة <strong>الصلب (حديد + كربون)</strong>.</p>
+    </div>
+    <div class="bio-card">
+      <h4>🔄 آلُسَبًکْة آلُآسًتِبْدَالَيَهّ (Substitutional Alloy)</h4>
+      <p>تحدث عندما يتم استبدال بعض ذرات الفلز الأصلي بذرات فلز آخر له <strong>نفس القطر والشكل البلوري والخواص الكيميائية</strong>.</p>
+      <p><strong>السبب:</strong> تقارب أقطار الفلزين (وهذا ما يفسر لماذا أغلب عناصر السلسلة الانتقالية الأولى تكون سبائك استبدالية).</p>
+      <p><strong>أمثلة:</strong> • سبيكة <strong>الصلب الذي لا يصدأ</strong> (حديد + كروم).<br>• سبيكة <strong>الذهب والنحاس</strong>.<br>• سبيكة <strong>الحديد والنيكل</strong>.</p>
+    </div>
+    <div class="bio-card">
+      <h4>🧪 سَبًکْة آلُمُرکَبْآتُ آلُبٌيَنِفِلَزَيَهّ (Intermetallic Compounds)</h4>
+      <p>هذا النوع مختلف تماماً، حيث تتحد العناصر المكونة للسبيكة <strong>اتحاداً كيميائياً</strong>، فتتكون مركبات صلبة جديدة.</p>
+      <p><strong>شروطها:</strong><br>1. العناصر المكونة لها لا تقع في مجموعة واحدة في الجدول الدوري.<br>2. صيغتها الكيميائية لا تخضع لقوانين التكافؤ المعروفة.</p>
+      <p><strong>أمثلة:</strong> • سبيكة <strong>السيمنتيت (Fe₃C)</strong>.<br>• سبيكة <strong>الألومنيوم والنيكل</strong> (Al + Ni).<br>• سبيكة <strong>الألومنيوم والنحاس</strong>.</p>
+    </div>
+  </div>
+
+  <h4>🔧 كيفية تحضير السبائك:</h4>
+  <div class="bio-grid">
+    <div class="bio-card">
+      <h4>🔥 آلُصَّهًر</h4>
+      <p>صهر الفلزات معاً وتركها تبرد تدريجياً (الطريقة الأكثر شيوعاً).</p>
+    </div>
+    <div class="bio-card">
+      <h4>⚡ آلُتَّرْسِبُ آلُکْهًرَبُيَ</h4>
+      <p>ترسيب فلزين أو أكثر كهربائياً في نفس الوقت على سطح معين. مثال: تغطية المقابض الحديثة <strong>بالصفر (نحاس + خارصين)</strong>.</p>
+    </div>
+  </div>
+
+  <div class="ztona-box">
+    <strong>🛠️ زتونة السبائك (حفظ سريع):</strong><br>
+    • إنترستيشيال: ذرات صغيرة في مسافات فراغية (حديد + كربون) → صلابة عالية.<br>
+    • استبدالية: ذرات متساوية الحجم (ذهب + نحاس) → تحسين خواص فيزيائية.<br>
+    • بين فلزية: اتحاد كيميائي بصيغة غير تقليدية (Fe₃C).<br>
+    • طرق التحضير: الصهر (الأكثر شيوعاً) أو الترسيب الكهربي.
+  </div>
+
+  <!-- ========== القسم الرابع: أهم العناصر الانتقالية ========== -->
+  <h3>📌 رَآبِعًآ: أهَمً عَنٌآصٌر آلُسِلَسِلَة آلُآنٌتٌقُآلَيَهّ آلُأۆلَىٰ</h3>
+
+  <div class="bio-grid">
+    <div class="bio-card">
+      <h4 style="color:#60a5fa;">🔷 آلُسکْآنِدِيَمً (Scandium - Sc)</h4>
+      <p><strong>الخاصية:</strong> يوجد بكميات صغيرة جداً موزعة على نطاق واسع في القشرة الأرضية.</p>
+      <p><strong>الاستخدام:</strong> يُضاف بنسبة ضئيلة إلى الألومنيوم لتكوين سبيكة تتميز بخفتها وصلابتها الشديدة، فتستخدم في <strong>صناعة طائرات الميغ</strong>.</p>
+      <p><strong>إضاءة:</strong> يستخدم أيضاً في مصابيح بخار الزئبق لإنتاج ضوء عالي الكفاءة يشبه ضوء الشمس (يستخدم في التصوير السينمائي الليلي).</p>
+    </div>
+    <div class="bio-card">
+      <h4 style="color:#818cf8;">🔷 آلُتِّيَتُآنِيَمً (Titanium - Ti)</h4>
+      <p><strong>الخاصية:</strong> عنصر شديد الصلابة كالصلب ولكنه <strong>أقل منه كثافة</strong>. يحافظ على متانته في درجات الحرارة المرتفعة.</p>
+      <p><strong>الاستخدام:</strong><br>1. <strong>زراعة العظام والمفاصل الصناعية</strong>: لأن الجسم لا يرفضه ولا يسبب أي نوع من التسمم.<br>2. <strong>صناعة الطائرات والمركبات الفضائية</strong> (سبيكة مع الألومنيوم): لأنه يحافظ على متانته في الحرارة العالية الناتجة عن الاحتكاك، عكس الألومنيوم وحده الذي تنخفض متانته.</p>
+    </div>
+    <div class="bio-card">
+      <h4 style="color:#c084fc;">🔷 آلُفَآنَآدِيَمً (Vanadium - V)</h4>
+      <p><strong>الخاصية:</strong> عند إضافته بنسبة ضئيلة إلى الصلب، تزداد <strong>قساوته</strong> (قدرته على مقاومة الخدش والكسر) وتصبح لديه قدرة عالية على مقاومة التآكل.</p>
+      <p><strong>الاستخدام:</strong> صناعة <strong>زنبركات السيارات (المساعدين)</strong>.</p>
+      <p><strong>مركباته:</strong> خامس أكسيد الفاناديوم (V₂O₅) يستخدم كملون في السيراميك والزجاج، وكحفاز في صناعة حمض الكبريتيك بطريقة التلامس.</p>
+    </div>
+    <div class="bio-card">
+      <h4 style="color:#34d399;">🔷 آلُکْرۆم (Chromium - Cr)</h4>
+      <p><strong>الخاصية:</strong> فلز شديد الصلابة، مقاوم عالي للتآكل والصدأ.</p>
+      <p><strong>الاستخدام:</strong><br>1. <strong>طلاء الفلزات (الكروم)</strong>: لحمايتها من الصدأ وإضفاء لمعان جميل.<br>2. <strong>صناعة الفولاذ المقاوم للصدأ</strong> (Stainless Steel).<br>3. <strong>أكسيد الكروم (Cr₂O₃)</strong>: يستخدم كصبغة خضراء في الدهانات والسيراميك.</p>
+    </div>
+    <div class="bio-card">
+      <h4 style="color:#fbbf24;">🔷 آلُمَنجَنِيِز (Manganese - Mn)</h4>
+      <p><strong>الخاصية:</strong> لا يستخدم وهو نقي أبداً لهشاشته الشديدة، بل يستخدم دائماً في صورة سبائك أو مركبات.</p>
+      <p><strong>الاستخدام:</strong><br>1. <strong>سبيكة (حديد + منجنيز)</strong>: تسمى <strong>الفرومنجنيز</strong>، تستخدم في صناعة قضبان السكك الحديدية.<br>2. <strong>سبيكة (ألومنيوم + منجنيز)</strong>: تستخدم في صناعة علب المشروبات الغازية (الكازوزة).<br>3. <strong>أشهر مركباته:</strong> • ثاني أكسيد المنجنيز (MnO₂) كعامل مؤكسد في العمود الجاف.<br>• برمنجنات البوتاسيوم (KMnO₄) كعامل مؤكسد قوي ومطهر.</p>
+    </div>
+    <div class="bio-card">
+      <h4 style="color:#f97316;">🔷 آلُنِحًآسً (Copper - Cu)</h4>
+      <p><strong>الخصائص:</strong><br>1. <strong>موصلية كهربائية وحرارية عالية جداً</strong> (ثاني أفضل موصل بعد الفضة).<br>2. مقاوم عالي للتآكل.<br>3. سهل الطرق والسحب.</p>
+      <p><strong>الاستخدام:</strong><br>• الأسلاك الكهربائية.<br>• السبائك (البرونز: نحاس + قصدير، والصفر: نحاس + خارصين).<br>• العملات المعدنية.</p>
+    </div>
+  </div>
+
+  <div class="pullquote" style="border-color:#f59e0b;">
+    💡 <strong>نصيحة الماستر خالد صقر:</strong> أسئلة هذا الجزء تأتي غالباً في صورة "ربط" بين العناصر واستخداماتها في الصناعة. حاول دائماً ربط <strong>اسم العنصر</strong> بـ <strong>الكلمة المفتاحية</strong>:<br>
+    • تيتانيوم = عظام / طائرات.<br>
+    • فاناديوم = زنبركات / مساعدين.<br>
+    • منجنيز = قضبان سكك حديدية / علب كازوزة.<br>
+    • كروم = طلاء / مقاومة صدأ.
+  </div>
+
+  <!-- ========== القسم الخامس: استخلاص الحديد ========== -->
+  <h3>📌 خَآمِسًآ: آسًتِخُلَآصً آلُحَدِيِدْ</h3>
+
+  <div class="pullquote">
+    🏭 عملية استخلاص الحديد تتم في <strong>ثلاث مراحل رئيسية</strong>: تجهيز الخام، الاختزال، ثم إنتاج الصلب.
+  </div>
+
+  <h4>🔹 آلُمَرحًلَة آلُأۆلَىٰ: تَجِهَيِز خَآمً آلُحَدِيِدْ</h4>
+  <div class="bio-grid">
+    <div class="bio-card">
+      <h4>📦 تحسين الخواص الفيزيائية</h4>
+      <ul>
+        <li><strong>التكسير:</strong> تحويل قطع الخام الكبيرة إلى أجزاء صغيرة لتسهيل عملية الاختزال.</li>
+        <li><strong>التلبيد (Sintering):</strong> تجميع حبيبات الخام الناعمة في أحجام أكبر لتناسب الفرن.</li>
+      </ul>
+    </div>
+    <div class="bio-card">
+      <h4>🧪 تحسين الخواص الكيميائية (التحميص)</h4>
+      <ul>
+        <li><strong>التحميص:</strong> هو تسخين الخام بشدة في الهواء.</li>
+        <li><strong>الأهداف:</strong><br>1. تجفيف الخام والتخلص من الرطوبة.<br>2. أكسدة بعض الشوائب مثل الكبريت والفوسفور وتحويلها إلى غازات.<br>3. رفع نسبة الحديد في الخام (تحويل السيدريت أو البيريت إلى هيماتيت Fe₂O₃ لأنه الأسهل في الاختزال).</li>
+      </ul>
+    </div>
+  </div>
+
+  <h4>🔹 آلُمَرحًلَة آلُثَّآنِيَهّ: آخًتِزَال خَآمً آلُحَدِيِدْ</h4>
+  <div class="bio-grid">
+    <div class="bio-card">
+      <h4>🔥 آلُفُرنُ آلُعَالَيَ (Blast Furnace)</h4>
+      <p><strong>العامل المختزل:</strong> أول أكسيد الكربون (CO) الناتج من احتراق فحم الكوك.</p>
+      <div class="formula-box" style="font-size:13px;">
+        Fe₂O₃ + 3CO → 2Fe + 3CO₂
+      </div>
+      <p><strong>الناتج:</strong> حديد غفل (Pig Iron) يحتوي على شوائب (كربون، سيليكون، فوسفور، كبريت).</p>
+    </div>
+    <div class="bio-card">
+      <h4>🌱 فُرنُ مِيدْرِكْس (Midrex)</h4>
+      <p><strong>العامل المختزل:</strong> خليط من الغاز الطبيعي (CH₄) أو أول أكسيد الكربون والهيدروجين (CO + H₂).</p>
+      <p><strong>الميزة:</strong> ينتج حديداً أكثر نقاءً (حديد إسفنجي) بدون صهر، ويستخدم في الأفران الكهربائية لاحقاً.</p>
+    </div>
+  </div>
+
+  <h4>🔹 آلُمَرحًلَة آلُثَّآلُثَهّ: إنتَاج آلُصَّلَبْ</h4>
+  <div class="bio-grid">
+    <div class="bio-card">
+      <h4>⚙️ الإجراءات</h4>
+      <ul>
+        <li><strong>التخلص من الشوائب</strong> المتبقية من عملية الاختزال (الكربون، السيليكون، الفوسفور، الكبريت).</li>
+        <li><strong>إضافة عناصر أخرى</strong> (مثل المنجنيز، الكروم، النيكل، الكربون) لإعطاء الصلب الخواص المطلوبة.</li>
+      </ul>
+    </div>
+    <div class="bio-card">
+      <h4>🏭 الأفران المستخدمة</h4>
+      <ul>
+        <li><strong>المحول الأكسجيني</strong> (Basic Oxygen Furnace).</li>
+        <li><strong>الفرن الكهربائي</strong> (Electric Arc Furnace).</li>
+        <li><strong>فرن الموقد المفتوح</strong> (Open Hearth Furnace) – قديم.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="pullquote" style="border-color:#f59e0b;">
+    💡 <strong>ملاحظة هامة من مستر خالد صقر:</strong> تأكد أن <strong>الهيماتيت (Fe₂O₃)</strong> هو "البطل" في عملية الاختزال في كل الأفران لأنه الأسهل في الاختزال مقارنة بأكاسيد الحديد الأخرى.
+  </div>
+
+  <div class="ztona-box">
+    <strong>🏭 زتونة استخلاص الحديد (حفظ سريع):</strong><br>
+    • المرحلة الأولى (تجهيز الخام): تكسير + تلبيد + تحميص.<br>
+    • الهدف من التحميص: تجفيف + أكسدة شوائب + رفع نسبة الحديد.<br>
+    • الفرن العالي: عامل مختزل = CO ← منتج = حديد غفل.<br>
+    • فرن ميدركس: عامل مختزل = غاز طبيعي أو (CO + H₂) ← منتج = حديد إسفنجي.<br>
+    • إنتاج الصلب: تنقية الحديد الغفل + إضافة عناصر سبائكية.
+  </div>
+
+  <!-- ========== اختبار الباب الأول ========== -->
+  <div class="quiz-section">
+    <h3>📋 آخًتِبَر نَفُسِکْ – آلُعَنٌآصٌر آلُآنٌتٌقُآلَيَهّ (10 أسئلة)</h3>
+    <div id="quizTransition"></div>
+    <button class="dark-toggle" id="checkQuizTransition" style="margin-top:20px;">✅ تحقق من الإجابات</button>
+    <div id="quiz//" class="quiz@@"></div>
+  </div>
+</section>
+
+
+
+
+  <!-- ========== التحليل الكيميائي ========== -->
+  <section class="chapter" id="pppp">
+    <div class="chapter-header">
+      <div class="chapter-icon">🧪</div>
+      <h2 class="chapter-title" style="color: #60a5fa;">آلُتٌحليَلُ آلُكِيَميَآئيَ</h2>
+    </div>
+
+    <div class="pullquote">
+      🧪 التحليل الكيميائي يجيب على سؤالين: "ما هي مكونات المادة؟" (وصفي) و"كم كمية كل مكون؟" (كمي). هو الأساس الذي تقوم عليه الصناعات الدوائية والغذائية وحتى التحقيقات الجنائية.
+    </div>
+
+    <h3>🔬 أولاً: التحليل الوصفي (الكيفي/النوعي) - Qualitative Analysis</h3>
+    <div class="bio-grid">
+      <div class="bio-card">
+        <h4>🎯 الهدف</h4>
+        <p>الإجابة على سؤال: "ما هي مكونات هذه المادة؟"</p>
+        <ul>
+          <li><strong>المادة النقية (Pure Substance):</strong> نتعرف عليها من خواصها الفيزيائية — درجة الانصهار، درجة الغليان، الكتلة المولية، الكثافة.</li>
+          <li><strong>المادة المخلوطة (Mixture):</strong> نفصل مكوناتها أولاً، ثم نتعرف على كل مكون "نقي" باستخدام الكواشف.</li>
+        </ul>
+      </div>
+      <div class="bio-card">
+        <h4>📡 الكشف عن الأيونات (شق الملح)</h4>
+        <p>التحليل غير العضوي يهتم بالتعرف على الأيونات في الملح البسيط:</p>
+        <ul>
+          <li><strong>الأنيونات (الشق الحامضي):</strong> وهي الأيونات السالبة.</li>
+          <li><strong>الكاتيونات (الشق القاعدي):</strong> وهي الأيونات الموجبة.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>🔬 الكشف عن الأنيونات (باستخدام قاعدة الثبات)</h3>
+    <p>الفكرة الأساسية: أن الحمض الأقوى يطرد الحمض الأضعف ثابتاً من أملاحه. عند إضافة الحمض القوي إلى الملح، يتحرر الحمض الضعيف في شكل هيئة "غاز" أو "لون" أو "رائحة" نتعرف به على نوع الأنيون.</p>
+
+    <table class="table-bio">
+      <tr><th>الأنيون</th><th>المجموعة</th><th>ما يحدث عند إضافة HCl</th><th>الدليل</th></tr>
+      <tr><td>كربونات (CO₃²⁻)</td><td>مجموعة HCl المخفف</td><td>يتصاعد غاز CO₂ يعكر ماء الجير</td><td>ماء الجير يتعكر</td></tr>
+      <tr><td>بيكربونات (HCO₃⁻)</td><td>مجموعة HCl المخفف</td><td>يتصاعد CO₂ يعكر ماء الجير</td><td>مثل الكربونات</td></tr>
+      <tr><td>كبريتيت (SO₃²⁻)</td><td>مجموعة HCl المخفف</td><td>يتصاعد SO₂ (رائحة كريهة)</td><td>ورق مبلل بأسيتات الرصاص يسود</td></tr>
+      <tr><td>كبريتيد (S²⁻)</td><td>مجموعة HCl المخفف</td><td>يتصاعد H₂S (رائحة كريهة)</td><td>ورق مبلل يسود (كبريتيد الرصاص)</td></tr>
+      <tr><td>نيتريت (NO₂⁻)</td><td>مجموعة HCl المخفف</td><td>يتصاعد NO (عديم اللون) يتحول للنواة الأنبوبة إلى NO₂</td><td>بني محمر</td></tr>
+      <tr><td>كلوريد (Cl⁻)</td><td>مجموعة H₂SO₄ المركز</td><td>يتصاعد HCl (أبيض يسحب بخار النشادر)</td><td>ورقة نشا</td></tr>
+      <tr><td>بروميد (Br⁻)</td><td>مجموعة H₂SO₄ المركز</td><td>أبخرة البروم (برتقالية حمراء)</td><td>لون برتقالي</td></tr>
+      <tr><td>يوديد (I⁻)</td><td>مجموعة H₂SO₄ المركز</td><td>أبخرة اليود (بنفسجية)</td><td>لون بنفسجي</td></tr>
+      <tr><td>نيترات (NO₃⁻)</td><td>مجموعة H₂SO₄ المركز</td><td>أبخرة NO₂ (بني محمر)</td><td>رائحة + لون</td></tr>
+      <tr><td>فوسفات (PO₄³⁻)</td><td>مجموعة BaCl₂</td><td>لا تتصاعد غازات — راسب أبيض</td><td>راسب أبيض يذوب في HCl</td></tr>
+      <tr><td>كبريتات (SO₄²⁻)</td><td>مجموعة BaCl₂</td><td>راسب أبيض (BaSO₄) لا يذوب في HCl</td><td>راسب أبيض لا يذوب</td></tr>
+    </table>
+
+    <h3>🔬 الكشف عن الكاتيونات (الشقوق القاعدية)</h3>
+    <div class="bio-grid">
+      <div class="bio-card">
+        <h4>👤 المجموعة التحليلية الأولى</h4>
+        <p><strong>الكاتيونات:</strong> الفضة (Ag⁺)، الزئبق (Hg₂²⁺)، الرصاص (Pb²⁺).</p>
+        <p><strong>الكاشف:</strong> HCl المخفف.</p>
+        <p><strong>هيئة الترسيب:</strong> تترسب كلوريدات — لأن كلوريداتها لا تذوب في الماء.</p>
+      </div>
+      <div class="bio-card">
+        <h4>👤 المجموعة التحليلية الثانية</h4>
+        <p><strong>الكاتيونات:</strong> النحاس (Cu²⁺).</p>
+        <p><strong>الكاشف:</strong> H₂S في وسط حامضي.</p>
+        <p><strong>هيئة الترسيب:</strong> يترسب كبريتيد النحاس (CuS) وهو راسب أسود يذوب في HNO₃ الساخن.</p>
+      </div>
+      <div class="bio-card">
+        <h4>👤 المجموعة التحليلية الثالثة (الأكثر أهمية في الامتحان)</h4>
+        <p><strong>الكاتيونات:</strong> الألومنيوم (Al³⁺)، الحديد ǁ (Fe²⁺)، الحديد ǁǁ (Fe³⁺).</p>
+        <p><strong>الكاشف:</strong> هيدروكسيد الأمونيوم (NH₄OH) [محلول النشادر].</p>
+        <p><strong>هيئة الترسيب:</strong> هيدروكسيدات. الألومنيوم: راسب أبيض جيلاتيني يذوب في الصودا الكاوية. الحديد ǁ: راسب أبيض مخضر. الحديد ǁǁ: راسب بني محمر (يشبه لون الصدأ).</p>
+      </div>
+      <div class="bio-card">
+        <h4>👤 المجموعة التحليلية الخامسة</h4>
+        <p><strong>الكاتيونات:</strong> الكالسيوم (Ca²⁺).</p>
+        <p><strong>الكاشف:</strong> كربونات الأمونيوم (NH₄)₂CO₃.</p>
+        <p><strong>هيئة الترسيب:</strong> كربونات كالسيوم (CaCO₃) وهو راسب أبيض يذوب في HCl ويخرج CO₂. كشف اللهب (الجاف): كاتيون الكالسيوم يعطي لهباً لونه أحمر طوبي.</p>
+      </div>
+    </div>
+
+    <h3>📊 ثانياً: التحليل الكمي</h3>
+    <div class="bio-grid">
+      <div class="bio-card">
+        <h4>🧮 التحليل الحجمي (المعايرة - Titration)</h4>
+        <p>طريقة لقياس تركيز محلول مجهول (حمض أو قاعدة) عن طريق مفاعلته مع محلول آخر معلوم التركيز والحجم يسمى (المحلول القياسي).</p>
+        <div class="formula-box" style="font-size:17px;">
+          Mₐ × Vₐ / nₐ = Mb × Vb / nb
+        </div>
+        <p>M: التركيز (مولاري). V: الحجم (باللتر أو المليلتر). n: عدد المولات من معادلة التفاعل. (a) يرمز للحمض (Acid). (b) يرمز للقاعدة (Base).</p>
+      </div>
+      <div class="bio-card">
+        <h4>⚖️ التحليل الكتلي (الوزني)</h4>
+        <p>يعتمد على فصل المادة المراد تقديرها إلى مركب غير قابل للذوبان (راسب) ثابت كيميائياً له تركيب معلوم. طريقتان رئيسيتان:</p>
+        <ul>
+          <li><strong>طريقة التطاير:</strong> تسخين العينة المتهدرئة حتى يتبخر الماء وتثبت الكتلة. الحسابات: كتلة الماء (قبل التسخين − بعده)، ثم نستخدم القانون للإيجاد عدد مولات الماء المرتبطة بمول الملح.</li>
+          <li><strong>طريقة الترسيب:</strong> تحويل المادة المراد تقديرها إلى راسب ثابت. ترشيح الراسب وتجفيفه وتحريقه ووزنه. الحسابات: علاقة التناسب بين المقص (الراسب المعلوم الكتلة والكتلة المجهولة).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ztona-box">
+      <strong>🧪 زتونة التحليل الكيميائي (حفظ سريع):</strong><br>
+      • الوصفي = ما هي المادة؟ (كيفي). الكمي = كم كمية المادة؟<br>
+      • قاعدة الثبات: الحمض الأقوى يطرد الأضعف من أملاحه (HCl &gt; H₂SO₄ &gt; HNO₃ ثم الأحماض الضعيفة).<br>
+      • الأنيونات: CO₃²⁻ و HCO₃⁻ = CO₂ يعكر ماء الجير. S²⁻ = H₂S رائحة. SO₄²⁻ = راسب BaSO₄ لا يذوب في HCl.<br>
+      • الكاتيونات: المجموعة 1 (Ag⁺, Pb²⁺) = HCl. المجموعة 2 (Cu²⁺) = H₂S. المجموعة 3 (Al, Fe) = NH₄OH.<br>
+      • Fe²⁺ = راسب أبيض مخضر. Fe³⁺ = راسب بني محمر (صدأ). Al³⁺ = راسب أبيض جيلاتيني يذوب في NaOH.<br>
+      • المعايرة: Mₐ × Vₐ / nₐ = Mb × Vb / nb.
+    </div>
+
+    <div class="quiz-section">
+      <h3>📋 اختبر نفسك – التحليل الكيميائي (10 أسئلة)</h3>
+      <div id="quiz2"></div>
+      <button class="dark-toggle" id="checkQuiz2" style="margin-top:20px;">✅ تحقق من الإجابات</button>
+      <div id="quiz2Feedback" class="quiz-feedback"></div>
+    </div>
+  </section>
+  
+    <!-- ========== الباب الثالث: الاتزان ========== -->
+  <section class="chapter" id="ch1">
+    <div class="chapter-header">
+      <div class="chapter-icon">⚖️</div>
+      <h2 class="chapter-title" style="color: #a78bfa;">آلُبْآبْ آلُثًآلُثً · الاتزان الكيميائي</h2>
+    </div>
+
+    <div class="pullquote">
+      ⚖️ الاتزان هو حالة "الخناقة" بين طرفين — المتفاعلات والنواتج — حيث يتساوى معدل التفاعل الطردي مع العكسي، فيبدو النظام ساكناً من الخارج لكنه نشط جداً من الداخل.
+    </div>
+
+    <!-- النقطة الأولى: الاتزان الفيزيائي والكيميائي -->
+    <h3>📌 النقطة الأولى: مفهوم الاتزان المتزن</h3>
+    <div class="bio-grid">
+      <div class="bio-card">
+        <h4>🌊 الاتزان الفيزيائي</h4>
+        <p>النظام المتزن يبدو ساكناً من الخارج، لكن من الداخل هو نشط ديناميكياً. مثال: تبخر الماء في إناء مغلق. تبدأ العملية بالتبخير فقط، ثم يتكثف البخار حتى يتساوى معدل التبخر مع التكثف (الاتزان). لحظة الاتزان: تثبت كمية السائل والبخار بنفس السرعة.</p>
+      </div>
+      <div class="bio-card">
+        <h4>🔄 الاتزان الكيميائي (التفاعلات الانعكاسية)</h4>
+        <p>التفاعلات التي تسير في الاتجاهين (الطردي والعكسي). تفاعل اتزان مثال: تفاعل القسطرة (حمض الأسيتيك + الإيثانول). عند تساوي معدل التفاعل الطردي مع العكسي، تتكون حالة الاتزان وتثبت تركيزات المواد المتفاعلة والناتجة.</p>
+      </div>
+    </div>
+
+    <h3>⚡ النقطة الثانية: معدل التفاعل الكيميائي (Reaction Rate)</h3>
+    <div class="bio-grid">
+      <div class="bio-card">
+        <h4>📏 تعريف معدل التفاعل</h4>
+        <p>هو مقدار التغيير في تركيز المواد المتفاعلة أو الناتجة في وحدة الزمن. في بداية التفاعل: يكون تركيز المتفاعلات 100% والنواتج 0%. مع مرور الزمن: يقل تركيز المتفاعلات ويزداد النواتج حتى نصل لنقطة الاتزان (الثبات).</p>
+      </div>
+      <div class="bio-card">
+        <h4>📊 أنواع التفاعلات من حيث السرعة</h4>
+        <ul>
+          <li><strong>تفاعلات لحظية:</strong> تنتهي بمجرد خلط المواد (ترسيب الفضة مع كلوريد الصوديوم).</li>
+          <li><strong>تفاعلات بطيئة نسبياً:</strong> تأخذ وقتاً قصيراً (الزيت مع الصودا).</li>
+          <li><strong>تفاعلات بطيئة جداً:</strong> قد تأخذ شهوراً (مثل صدأ الحديد).</li>
+        </ul>
+      </div>
+    </div>
+
+    <h4>📐 العلاقة بين المولات والمعدل:</h4>
+    <div class="pullquote" style="border-color:#a78bfa; background: rgba(167,139,250,0.06);">
+      💡 مثال: إذا كانت المعادلة <strong>3Z → 2X</strong> فإن معدل استهلاك X لا يساوي معدل تكوين Z. القاعدة تقول: <strong>معدل Z / 3 = معدل X / 2</strong>، ومنها: معدل Z = 1.5 × معدل X.
+    </div>
+
+    <h3>📐 النقطة الثالثة: ثابت الكتلة Kc (قانون فعل الكتلة)</h3>
+    <div class="bio-grid">
+      <div class="bio-card">
+        <h4>📜 قانون جولدبرج وفاج</h4>
+        <p>ينص على أن: "عند ثبوت درجة الحرارة، تتناسب سرعة التفاعل الكيميائي طردياً مع حاصل ضرب التركيزات الجزيئية للمواد المتفاعلة، كل مرفوع لأس يساوي عدد المولات في المعادلة الموزونة."</p>
+      </div>
+      <div class="bio-card">
+        <h4>🔢 القانون الرياضي</h4>
+        <p>للتفاعل: A + B ⇌ C + D</p>
+        <div class="formula-box">
+          Kc = [Products]<sup>مولات</sup> / [Reactants]<sup>مولات</sup>
+        </div>
+        <p><strong>إذا Kc > 1:</strong> النواتج أكثر (التفاعل يسير للأمام). <strong>إذا Kc &lt; 1:</strong> المتفاعلات أكثر (التفاعل عكسي).</p>
+      </div>
+    </div>
+
+    <h4>⚠️ الممنوعات عند كتابة Kc:</h4>
+    <table class="table-bio">
+      <tr><th>المادة</th><th>الحكم</th><th>السبب</th></tr>
+      <tr><td>المواد الصلبة (s)</td><td>❌ لا تُحسب</td><td>تركيزها ثابت دائماً</td></tr>
+      <tr><td>السوائل النقية (l)</td><td>❌ لا تُكتب</td><td>مثل الماء الماء (l) يُكتب في القانون فقط إذا كان منحلاً</td></tr>
+      <tr><td>بخار الماء (g)</td><td>✅ يُكتب</td><td>له تركيز يتغير</td></tr>
+      <tr><td>الغازات والمحاليل (aq)</td><td>✅ يُكتب</td><td>تركيزها يتغير</td></tr>
+    </table>
+
+    <h3>🌡️ النقطة الرابعة: قاعدة لوشاتيليه (التأثيرات الخارجية)</h3>
+    <div class="pullquote">
+      📋 نص القاعدة: "إذا حدث تغيير في أحد العوامل المؤثرة على نظام في حالة اتزان (مثل التركيز أو الضغط أو درجة الحرارة)، فإن النظام المتزن يحاول مقاومة هذا التغيير."
+    </div>
+    <div class="bio-grid">
+      <div class="bio-card">
+        <h4>🧪 تأثير التركيز</h4>
+        <ul>
+          <li><strong>إضافة مادة:</strong> ينشط التفاعل في الاتجاه الطردي (عشان يتخلص من الزيادة). وإذا أضفت مادة من النواتج، ينشط في الاتجاه العكسي.</li>
+          <li><strong>سحب مادة:</strong> ينشط التفاعل في اتجاه إنتاج ما سُحب (بالترسيب أو التبخير).</li>
+        </ul>
+      </div>
+      <div class="bio-card">
+        <h4>🔽 تأثير الضغط</h4>
+        <p>الضغط يؤثر فقط على التفاعلات التي تحتوي على غازات وبشرط وجود اختلاف في عدد المولات بين المتفاعلات والنواتج.</p>
+        <ul>
+          <li><strong>زيادة الضغط:</strong> ينشط التفاعل في اتجاه المولات الأقل.</li>
+          <li><strong>تقليل الضغط:</strong> ينشط في اتجاه المولات الأكثر.</li>
+        </ul>
+      </div>
+      <div class="bio-card">
+        <h4>🌡️ تأثير درجة الحرارة (أهم عامل)</h4>
+        <ul>
+          <li>التفاعل الطارد للحرارة (ΔH = −ve): رفع الحرارة يهرب في الاتجاه العكسي. إذا بردت، ينشط الطردي.</li>
+          <li>التفاعل الماص للحرارة (ΔH = +ve): رفع الحرارة ينشط في الاتجاه الطردي.</li>
+        </ul>
+      </div>
+      <div class="bio-card">
+        <h4>⚗️ العامل الحفاز (The Catalyst)</h4>
+        <p>يزيد من سرعة التفاعل الطردي والعكسي بنفس المقدار. النتيجة: لا يؤثر على موضع الاتزان ولا يغير قيمة Kc، فقط يساعد في الوصول لحالة الاتزان في وقت أسرع.</p>
+      </div>
+    </div>
+
+    <!-- النقطة الثانية: الاتزان الأيوني -->
+    <h3>🧪 النقطة الثانية من الاتزان الأيوني: حساب التركيزات</h3>
+    <div class="bio-grid">
+      <div class="bio-card">
+        <h4>💊 الإلكتروليتات القوية والضعيفة</h4>
+        <ul>
+          <li><strong>لا إلكتروليتية:</strong> لا تتأين (السكر، الكحول الإيثيلي في الماء)، لا توصل التيار.</li>
+          <li><strong>إلكتروليتات قوية:</strong> تامة التأين — HNO₃, H₂SO₄, HCl، قواعد قوية: KOH, NaOH، أملاح تذوب في الماء: NaCl.</li>
+          <li><strong>إلكتروليتات ضعيفة:</strong> جزء ضئيل يتحول — CH₃COOH، قواعد ضعيفة: NH₄OH.</li>
+        </ul>
+      </div>
+      <div class="bio-card">
+        <h4>📐 حساب تركيز H₃O⁺ للأحماض الضعيفة</h4>
+        <p>بما أن الحمض الضعيف لا يتأين كلياً، فنحن بحاجة إلى قانون ثابت التأين (Ka) وتركيزه (Ca):</p>
+        <div class="formula-box" style="font-size:17px;">
+          [H₃O⁺] = √(Ka × Ca)<br>
+          <span style="font-size:14px;opacity:0.7;">أو باستخدام درجة التفكك α:</span><br>
+          [H₃O⁺] = α × Ca
+        </div>
+      </div>
+    </div>
+    <div class="bio-grid">
+      <div class="bio-card">
+        <h4>📐 حساب تركيز OH⁻ للقواعد الضعيفة</h4>
+        <div class="formula-box" style="font-size:17px;">
+          [OH⁻] = √(Kb × Cb)<br>
+          <span style="font-size:14px;opacity:0.7;">أو: [OH⁻] = α × Cb</span>
+        </div>
+        <p>مثال: هيدروكسيد الأمونيوم NH₄OH هو قاعدة ضعيفة نستخدم Kb وتركيز القاعدة Cb.</p>
+      </div>
+      <div class="bio-card">
+        <h4>💧 الثابت الذاتي للماء Kw</h4>
+        <p>الماء النقي يتأين تلقائياً (نادراً جداً)، وثابته ثابت دائماً عند 25° مئوية:</p>
+        <div class="formula-box" style="font-size:17px;">
+          Kw = [H₃O⁺][OH⁻] = 10⁻¹⁴<br>
+          <span style="font-size:14px;opacity:0.7;">في الماء النقي: [H₃O⁺] = [OH⁻] = 10⁻⁷ (متعادل)</span>
+        </div>
+      </div>
+    </div>
+
+    <h3>🔢 pH وpOH (اللوغاريتمات)</h3>
+    <div class="bio-grid">
+      <div class="bio-card">
+        <h4>📊 تعريف pH</h4>
+        <div class="formula-box" style="font-size:18px;">
+          pH = −log[H₃O⁺]<br>
+          pOH = −log[OH⁻]<br>
+          pH + pOH = 14
+        </div>
+        <ul>
+          <li><strong>pH &lt; 7:</strong> محلول حامضي (تركيز H₃O⁺ أكبر من 10⁻⁷).</li>
+          <li><strong>pH = 7:</strong> محلول متعادل.</li>
+          <li><strong>pH > 7:</strong> محلول قاعدي (تركيز OH⁻ أكبر من 10⁻⁷).</li>
+        </ul>
+        <p>كلما قل الـ pH، زادت الحامضية. المحلول ذو pH = 2 أقوى حامضية من pH = 5.</p>
+      </div>
+      <div class="bio-card">
+        <h4>⚗️ التميؤ (Hydrolysis)</h4>
+        <p>التميؤ هو عكس عملية التعادل — ذوبان الملح في الماء يعيد تكوين الحمض والقاعدة المشتقة منهما.</p>
+        <table class="table-bio" style="margin:10px 0;">
+          <tr><th>نوع الملح</th><th>pH</th></tr>
+          <tr><td>حمض قوي + قاعدة قوية (NaCl)</td><td>= 7</td></tr>
+          <tr><td>حمض قوي + قاعدة ضعيفة (NH₄Cl)</td><td>&lt; 7 (حامضي)</td></tr>
+          <tr><td>حمض ضعيف + قاعدة قوية (CH₃COONa)</td><td>> 7 (قاعدي)</td></tr>
+          <tr><td>حمض ضعيف + قاعدة ضعيفة (CH₃COONH₄)</td><td>≈ 7 (تقريباً)</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <h3>🧂 حاصل الإذابة Ksp</h3>
+    <div class="bio-grid">
+      <div class="bio-card">
+        <h4>📋 تعريف Ksp</h4>
+        <p>حاصل الإذابة هو: حاصل ضرب تركيز الذوبان الصحيح للأملاح (الراسب) في الماء. تعريف Ksp: هو حاصل ضرب تركيز أيونات الملح الصحيح في المحلول المشبع، مقدرة بالمول/لتر مرفوعة لأس عدد مولاتها.</p>
+      </div>
+      <div class="bio-card">
+        <h4>📐 كيفية حساب Ksp</h4>
+        <ul>
+          <li>إذا كان الملح ثنائي الأيون (مثل AgCl): <strong>Ksp = x²</strong></li>
+          <li>إذا كان الملح ثلاثي الأيون (مثل PbCl₂): <strong>Ksp = 4x³</strong></li>
+          <li>إذا كان الملح رباعي الأيون (مثل Al(OH)₃): <strong>Ksp = 27x⁴</strong></li>
+        </ul>
+        <p>درجة الإذابة (x): كمية الملح التي تذوب فعلاً (كم مول داب من الملح).</p>
+      </div>
+    </div>
+
+    <div class="ztona-box">
+      <strong>⚖️ زتونة الاتزان (حفظ سريع):</strong><br>
+      • الاتزان = التفاعل الطردي ⇌ العكسي — كلاهما مستمر بنفس السرعة.<br>
+      • Kc > 1 = النواتج أكثر. Kc &lt; 1 = المتفاعلات أكثر. Kc = 1 = متعادل.<br>
+      • الحرارة تغير Kc — الضغط والتركيز لا يغيرانه (فقط يحركان الاتزان).<br>
+      • الحفاز: يسرع الوصول للاتزان ولا يغير موضعه.<br>
+      • pH + pOH = 14. الماء النقي: pH = 7 (Kw = 10⁻¹⁴).<br>
+      • Ksp: ثنائي = x²، ثلاثي = 4x³، رباعي = 27x⁴.<br>
+      • التميؤ: حمض قوي + قاعدة قوية = pH 7. حمض قوي + قاعدة ضعيفة = pH &lt; 7.
+    </div>
+
+    <div class="quiz-section">
+      <h3>📋 اختبر نفسك – الاتزان الكيميائي (10 أسئلة)</h3>
+      <div id="quiz1"></div>
+      <button class="dark-toggle" id="checkQuiz1" style="margin-top:20px;">✅ تحقق من الإجابات</button>
+      <div id="quiz1Feedback" class="quiz-feedback"></div>
+    </div>
+  </section>
+
+  <!-- ========== الباب الرابع: الكيمياء الكهربية ========== -->
+  <section class="chapter" id="ch2">
+    <div class="chapter-header">
+      <div class="chapter-icon">⚡</div>
+      <h2 class="chapter-title" style="color: #fbbf24;">آلُبْآبْ آلُرآبْعٌ · الكيمياء الكهربية</h2>
+    </div>
+
+    <div class="pullquote">
+      ⚡ الكيمياء الكهربية هي أحد فروع علم الكيمياء التي تهتم بدراسة التحول المتبادل بين الطاقة الكيميائية والطاقة الكهربائية. هذا التحول يحدث من خلال نوع محدد من التفاعلات يسمى تفاعلات الأكسدة والاختزال.
+    </div>
+
+    <h3>⚡ النقطة الأولى: تعريف الكيمياء الكهربية</h3>
+    <div class="bio-grid">
+      <div class="bio-card">
+        <h4>🔋 الأكسدة والاختزال</h4>
+        <p>الكهرباء في الكيمياء هي "إلكترونات ماشية في سلك". لكي تمشي هذه الإلكترونات، يجب أن يكون هناك طرف "يعطيها" (أكسدة) وطرف "يأخذها" (اختزال).</p>
+        <ul>
+          <li><strong>الأكسدة (Oxidation):</strong> هي عملية فقد إلكترونات. يصاحبها زيادة في الشحنة الموجبة. مثال: Zn⁰ → Zn²⁺ + 2e⁻</li>
+          <li><strong>الاختزال (Reduction):</strong> هي عملية اكتساب إلكترونات. مثال: Cu²⁺ + 2e⁻ → Cu⁰</li>
+        </ul>
+      </div>
+      <div class="bio-card">
+        <h4>🧪 تجربة غمس الخارصين في كبريتات النحاس</h4>
+        <ul>
+          <li>تأكل ساق الخارصين (Zn) بسبب الأكسدة ويتحول إلى أيونات Zn²⁺.</li>
+          <li>تترسب مادة حمراء على الساق: وهي ذرات النحاس (Cu) الناتجة عن اختزال أيونات Cu²⁺.</li>
+          <li>يهتان لون المحلول الأزرق: بسبب نقص تركيز أيونات النحاس Cu²⁺.</li>
+          <li>تولد طاقة حرارية: لأن هذه التجربة تحول الطاقة الكيميائية إلى حرارة وليس كهرباء.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>🔋 النقطة الثانية: خلية دانيال (الخلية الجلفانية)</h3>
+    <div class="bio-grid">
+      <div class="bio-card">
+        <h4>🔩 تركيب الخلية الجلفانية</h4>
+        <p>تتكون من نصفين منفصلين تماماً، يوصل بينهما سلك خارجي (لحركة الإلكترونات) وقنطرة ملحية (لحركة الأيونات):</p>
+        <ul>
+          <li><strong>نصف خلية الأنود (القطب السالب):</strong> لوح خارصين (Zn) مغمور في محلول كبريتات خارصين (ZnSO₄). هنا تحدث عملية الأكسدة.</li>
+          <li><strong>نصف خلية الكاثود (القطب الموجب):</strong> لوح نحاس (Cu) مغمور في محلول كبريتات النحاس (CuSO₄). هنا تحدث عملية الاختزال.</li>
+        </ul>
+      </div>
+      <div class="bio-card">
+        <h4>⚙️ ماذا يحدث داخل الخلية؟</h4>
+        <ul>
+          <li><strong>عند الأنود (Zn):</strong> ذرات الخارصين تتأكسد وتتحول لأيونات Zn²⁺ تذوب في المحلول. الكتلة: تقل كتلة لوح الخارصين.</li>
+          <li><strong>عند الكاثود (Cu):</strong> أيونات النحاس Cu²⁺ في المحلول تكتسب إلكترونات وتترسب على اللوح. الكتلة: تزداد كتلة لوح النحاس.</li>
+          <li><strong>القنطرة الملحية:</strong> تحتوي على محلول إلكتروليتي (مثل Na₂SO₄). وظيفتها: التوصيل بين المحلولين ومعادلة الشحنات الزائدة.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h4>📝 الرمز الاصطلاحي للخلية:</h4>
+    <div class="formula-box">
+      Zn / Zn²⁺ || Cu²⁺ / Cu
+    </div>
+    <p style="text-align:center; color: var(--muted);">الخط المفرد (/) = الحد الفاصل بين القطب ومحلوله. الخط المزدوج (||) = القنطرة الملحية.</p>
+
+    <h3>⚗️ النقطة الثالثة: قطب الهيدروجين القياسي (SHE)</h3>
+    <div class="bio-grid">
+      <div class="bio-card">
+        <h4>🔬 لماذا نحتاج قطب الهيدروجين؟</h4>
+        <p>من المستحيل قياس جهد قطب منفرد (مثل لوح خارصين وحده) لأن الأكسدة لا بد أن يصاحبها اختزال. لذا، لا بد من وجود قطب مرجعي معلوم الجهد. اختار العلماء قطب الهيدروجين واعتبروا جهده يساوي (صفر).</p>
+      </div>
+      <div class="bio-card">
+        <h4>🔧 تركيب قطب الهيدروجين القياسي</h4>
+        <ul>
+          <li><strong>صفيحة من البلاتين:</strong> مغطاة بطبقة من "الأسود البلاتيني" لزيادة مساحة السطح.</li>
+          <li><strong>غاز الهيدروجين:</strong> يُضخ على الصفيحة تحت ضغط ثابت (1 atm).</li>
+          <li><strong>محلول حمضي قوي:</strong> مغمور فيه القطب ويجب أن يكون تركيز أيونات الهيدروجين 1 mol/L (مثل HCl).</li>
+        </ul>
+      </div>
+    </div>
+
+    <h4>📐 الرمز الاصطلاحي لقطب الهيدروجين:</h4>
+    <div class="bio-grid">
+      <div class="bio-card">
+        <div class="formula-box">Pt, H₂(1 atm) / 2H⁺(1 M)</div>
+        <p style="text-align:center; color:var(--muted);">إذا عمل كأنود (أكسدة)</p>
+      </div>
+      <div class="bio-card">
+        <div class="formula-box">2H⁺(1 M) / H₂(1 atm), Pt</div>
+        <p style="text-align:center; color:var(--muted);">إذا عمل ككاثود (اختزال)</p>
+      </div>
+    </div>
+
+    <h3>📊 النقطة الرابعة: سلسلة الجهود الكهربية (Electromotive Series)</h3>
+    <div class="bio-grid">
+      <div class="bio-card">
+        <h4>📋 تعريف سلسلة الجهود الكهربية</h4>
+        <p>هي ترتيب العناصر ترتيباً بناءً على نشاطها وقدرتها على فقد أو اكتساب الإلكترونات:</p>
+        <ul>
+          <li><strong>تنازلياً:</strong> حسب جهود الأكسدة الموجبة (أو ترتيباً تصاعدياً حسب جهود الاختزال السالبة).</li>
+          <li><strong>تصاعدياً:</strong> حسب جهود الأكسدة السالبة (أو ترتيباً تنازلياً حسب جهود الاختزال الموجبة).</li>
+        </ul>
+      </div>
+      <div class="bio-card">
+        <h4>🔝 شكل السلسلة (موقع الهيدروجين)</h4>
+        <p>الهيدروجين يقع في منتصف السلسلة وجهده يساوي صفر. العناصر التي تسبق الهيدروجين (قمة السلسلة): تمتلك جهود أكسدة موجبة كبيرة جداً، وتعتبر عوامل مختزلة قوية، ويسهل تأكسدها ويصعب اختزالها. العناصر التي تلي الهيدروجين (أسفل السلسلة): تمتلك جهود أكسدة سالبة، وتعتبر عوامل مؤكسدة قوية، ويسهل اختزالها ويصعب تأكسدها.</p>
+      </div>
+    </div>
+
+    <h4>🔢 حساب القوة الدافعة الكهربية emf أو E_cell:</h4>
+    <div class="bio-grid">
+      <div class="bio-card">
+        <div class="formula-box" style="font-size:16px;">
+          emf = جهد أكسدة الأنود − جهد أكسدة الكاثود<br>
+          أو:<br>
+          emf = جهد اختزال الكاثود − جهد اختزال الأنود<br>
+          أو:<br>
+          emf = جهد أكسدة الأنود + جهد اختزال الكاثود
+        </div>
+      </div>
+      <div class="bio-card">
+        <h4>🔑 تكة "تلقائية التفاعل"</h4>
+        <ul>
+          <li>إذا كانت قيمة emf <strong>موجبة (+)</strong>: التفاعل تلقائي، والخلية جلفانية (تنتج كهرباء).</li>
+          <li>إذا كانت قيمة emf <strong>سالبة (−)</strong>: التفاعل غير تلقائي، والخلية إلكتروليتية (تحتاج مصدر كهرباء خارجي).</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>🔌 النقطة الخامسة: الخلايا الجلفانية (أنواع البطاريات)</h3>
+    <div class="bio-grid">
+      <div class="bio-card">
+        <h4>🔋 الخلايا الأولية (Primary Cells)</h4>
+        <p>هي خلايا غير انعكاسية، يعني تحول الطاقة الكيميائية لكهربائية ولا يمكن إعادة شحنها. تكة المستر: طاقتها لا يمكن إعادتها (لا تُشحن مرة أخرى) بعد انتهائها.</p>
+        <ul>
+          <li><strong>خلية الزنبق (Mercury Cell):</strong> الاستخدام: سماعات الأذن، الساعات، آلات التصوير. الأنود: خارصين (Zn). الكاثود: أكسيد الزئبق (HgO + C). القوة الدافعة (emf): 1.35 V. تنبيه: يجب التخلص منها بأمان لأن الزئبق مادة سامة.</li>
+          <li><strong>خلية الوقود (Fuel Cell):</strong> الأكثر استخداماً لأنها توفر كهرباء وماء للشرب. الأنود: غاز هيدروجين. الكاثود: غاز أكسجين. القوة الدافعة (emf) V: 1.23. الميزة: تعمل عند أعلى من درجة غليان الماء.</li>
+        </ul>
+      </div>
+      <div class="bio-card">
+        <h4>🔄 الخلايا الثانوية (Secondary Cells)</h4>
+        <p>هي خلايا انعكاسية، يعني تخزن الطاقة الكيميائية وتقدر على تعكس التفاعل بتمرير تيار كهربائي خارجي (إعادة الشحن).</p>
+        <ul>
+          <li><strong>مركم الرصاص الحامضي (بطارية السيارة):</strong> الأنود: رصاص إسفنجي (Pb). الكاثود: ثاني أكسيد الرصاص (PbO₂). الإلكتروليت: حمض كبريتيك مخفف H₂SO₄. القوة الدافعة: الخلية الواحدة 2V والبطارية (6 خلايا) تعطي 12V.</li>
+          <li><strong>بطارية أيون الليثيوم (الموبايل واللاب توب):</strong> الأنود: جرافيت الليثيوم (LiC₆). الكاثود: أكسيد ليثيوم كوبالت (LiCoO₂). الإلكتروليت: سداسي فلوروفوسفيد الليثيوم (LiPF₆) "لا مائي". القوة الدافعة: 3.7V.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>🧲 الصدأ وتآكل المعادن</h3>
+    <div class="bio-grid">
+      <div class="bio-card">
+        <h4>🔧 آلية تكوين الصدأ</h4>
+        <p>المستر لخص الصدأ كأنه "خلية جلفانية موضعية":</p>
+        <ul>
+          <li><strong>الأنود:</strong> الحديد نفسه (يتأكسد) → Fe → Fe²⁺ + 2e⁻</li>
+          <li><strong>الكاثود:</strong> شوائب الكربون أو الأكسجين الموجود في الهواء.</li>
+          <li><strong>الإلكتروليت:</strong> الماء أو الرطوبة (الماء ماء مالح في الأماكن الساحلية).</li>
+          <li><strong>الحماية الفعالة:</strong> طلاية أكتيف (طلاء الحديد بالزنك) — الزنك أكثر نشاطاً، يتآكل هو ويحمي الحديد.</li>
+          <li><strong>حماية كاثودية:</strong> تحول الجزء من الحديد لكاثود وهو أقل تأثراً بالأكسدة.</li>
+        </ul>
+      </div>
+      <div class="bio-card">
+        <h4>🛡️ طرق الحماية من الصدأ</h4>
+        <ul>
+          <li><strong>الطلاء:</strong> طلاء الحديد بالزنك (الجلفنة)، أو بالقصدير، أو الدهان، أو الطلاء الكروم.</li>
+          <li><strong>التخليط:</strong> صنع الفولاذ غير القابل للصدأ (إضافة الكروم والنيكل).</li>
+          <li><strong>الحماية الكاثودية:</strong> ربط الحديد بمعدن أكثر نشاطاً (كالمغنيسيوم أو الزنك) ليكون هو الأنود ويتآكل ويحمي الحديد.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>🔌 الخلايا التحليلية (Electrolytic Cells) وقوانين فاراداي</h3>
+    <div class="bio-grid">
+      <div class="bio-card">
+        <h4>⚡ الخلايا التحليلية (الإلكتروليتية)</h4>
+        <p>هنا بنعكس الآتية — من مصدر بطارية خارجية (تيار مستمر):</p>
+        <ul>
+          <li>الأنود: متصل بالقطب الموجب (وتحصل عنده أكسدة).</li>
+          <li>الكاثود: متصل بالقطب السالب (وتحصل عنده اختزال).</li>
+          <li>التفاعل: غير تلقائي بقيمة emf سالبة.</li>
+        </ul>
+      </div>
+      <div class="bio-card">
+        <h4>📜 قوانين فاراداي للتحليل الكهربي (مفاتيح المسائل)</h4>
+        <p>القانون الأول: كتلة المادة المترسبة بزيادة كل ما زودت كمية الكهرباء.</p>
+        <p>القانون الثاني: لو مررنا نفس الكهرباء في كذا محلول، المادة، المادة ذات كتلتها المكافئة الأكبر هترسب منها كمية أكبر.</p>
+      </div>
+    </div>
+
+    <h4>🔢 القانون العام للتحليل الكهربي:</h4>
+    <div class="formula-box" style="font-size:19px;">
+      كتلة المادة المترسبة = (I × t × كتلة ذرية / تكافؤ) / 96500
+    </div>
+    <p style="text-align:center; color:var(--muted); margin-top:-15px; margin-bottom:20px;">
+      تكة: الكتلة المكافئة = الكتلة الذرية ÷ التكافؤ | كمية الكهرباء (كولوم) = I (أمبير) × t (ثانية)
+    </p>
+
+    <h4>🏭 تطبيقات عملية للتحليل الكهربي:</h4>
+    <table class="table-bio">
+      <tr><th>التطبيق</th><th>التفاصيل</th></tr>
+      <tr><td>الطلاء بالكهرباء (الطلاء الجلفاني)</td><td>تنخلي المادة الذي نطليها (ملعقة مثلاً) عند الكاثود، والمعدن الغالي (فضة أو ذهب) عند الأنود. فيتآكل الأنود ويترسب على الكاثود.</td></tr>
+      <tr><td>استخلاص الألومنيوم</td><td>بنستخدم خام "البوكسيت" مذاب في "الكريوليت".</td></tr>
+      <tr><td>تنقية النحاس</td><td>بنخلي النحاس غير النقي هو "الأنود" عشان يذوب ويوصل للكاثود وهو نقي جداً (%99.95).</td></tr>
+    </table>
+
+    <div class="ztona-box">
+      <strong>⚡ زتونة الكيمياء الكهربية (حفظ سريع):</strong><br>
+      • الجلفانية = تلقائية (emf موجب) — تنتج كهرباء. الإلكتروليتية = غير تلقائية (emf سالب) — تستهلك كهرباء.<br>
+      • الأنود دائماً = أكسدة. الكاثود دائماً = اختزال.<br>
+      • في الجلفانية: الأنود = سالب. في الإلكتروليتية: الأنود = موجب (موصل بمصدر الكهرباء الموجب).<br>
+      • emf = جهد اختزال الكاثود − جهد اختزال الأنود.<br>
+      • السلسلة الكهربية: الأعلى في السلسلة = أكثر نشاطاً = أسهل تأكسداً = أحسن عامل مختزل.<br>
+      • قانون فاراداي: m = (I × t × M) / (n × 96500). 1 فاراداي = 96500 كولوم.<br>
+      • بطارية الرصاص = 2V لكل خلية (6 خلايا = 12V). بطارية ليثيوم = 3.7V. خلية وقود = 1.23V.
+    </div>
+
+    <div class="quiz-section">
+      <h3>📋 اختبر نفسك – الكيمياء الكهربية (10 أسئلة)</h3>
+      <div id="quiz3"></div>
+      <button class="dark-toggle" id="checkQuiz3" style="margin-top:20px;">✅ تحقق من الإجابات</button>
+      <div id="quiz3Feedback" class="quiz-feedback"></div>
+    </div>
+  </section>
+
+</div>
+
+<footer class="footer-main">
+  <div class="footer-inner">
+    <span class="footer-brand-name">『 ÄḶ.ḊЁḶṚ 』<br>&<br>『 Ḷ.Ö.Ṛ.Ḋ 』</span>
+    <div class="footer-tagline">مرجع الكيمياءالعامه  · المنهج المصري 2026</div>
+    <div class="footer-divider"></div>
+    <div class="footer-buttons">
+      <a href="https://wa.me/+201557326736?text=ازيك+يا+『 ÄḶ.ḊЁḶṚ 』+كونت+عايز/ه+حاجه+عن+التطبيق" target="_blank" class="footer-btn">تٌۆآصٍلُ مع 『 ÄḶ.ḊЁḶṚ 』 ۆتٌسآبْ 📨</a>
+      <a href="https://t.me/al_delr_2" target="_blank" class="footer-btn">ۆآصٍلُ مع 『 ÄḶ.ḊЁḶṚ 』 تٌيَلُيَجٍرآم 📩</a>
+    </div>
+    <br>
+    <hr>
+    <br>
+    <div class="footer-buttons">
+      <a href="https://wa.me/+201221143060?text=ازيك+يا+​『 Ḷ.Ö.Ṛ.Ḋ 』+كونت+عايز/ه+حاجه+عن+التطبيق+او+الويب+سايد+بتاع+المواد" target="_blank" class="footer-btn">تٌوٌآصّلَ مًعٌ 『 Ḷ.Ö.Ṛ.Ḋ 』وٌتٌسِآبً 📨</a><br>
+      <a href="https://t.me/hkrroy" target="_blank"  class="footer-btn">تٌوٌآصّلَ مًعٌ 『 Ḷ.Ö.Ṛ.Ḋ 』تٌيَلَيَجّرآمً 📩</a><br>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-copy">جميع الحقوق محفوظة © 2026 لـ <span style="color:#fbbf24;">『 ÄḶ.ḊЁḶṚ 』& 『 Ḷ.Ö.Ṛ.Ḋ 』</span><br>صُمم لمساعدة طلاب علمي علوم ·   ♥</div>
+  </div>
+  
+  <center>
+   <div><span style="color: greenyellow;">بالتوفيق لل جميع ♡<br>
+ 𝑮𝒐𝒐𝒅 𝒍𝒖𝒄𝒌 𝒕𝒐 𝒆𝒗𝒆𝒓𝒚𝒐
+ 𝒏𝒆 ♡ <span></cente> 
+</footer>
+
+<script>
+(function(){
+  // Dark Mode
+  const darkToggle = document.getElementById('darkModeToggle');
+  if (darkToggle) darkToggle.addEventListener('click', () => {
+    document.body.classList.toggle('dark');
+    darkToggle.innerHTML = document.body.classList.contains('dark') ? '☀️ وضع نهاري' : '🌙 وضع ليلي';
+  });
+
+  // Progress Bar
+  window.addEventListener('scroll', () => {
+    const winScroll = document.documentElement.scrollTop;
+    const height = document.documentElement.scrollHeight - window.innerHeight;
+    const progressBar = document.getElementById('progressBar');
+    if (progressBar) progressBar.style.width = (winScroll / height) * 100 + '%';
+  });
+
+  // Search
+  const searchInput = document.getElementById('searchInput');
+  const searchBtn = document.getElementById('searchBtn');
+  const resultsDiv = document.getElementById('searchResults');
+  function performSearch() {
+    const term = searchInput.value.trim();
+    if (resultsDiv) { resultsDiv.innerHTML = ''; resultsDiv.style.display = 'none'; }
+    if (!term) return;
+    document.querySelectorAll('.highlight').forEach(el => {
+      const parent = el.parentNode;
+      parent.replaceChild(document.createTextNode(el.textContent), el);
+      parent.normalize();
+    });
+    const container = document.querySelector('.container');
+    if (!container) return;
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+    const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+    const matches = [];
+    nodes.forEach(node => {
+      if (node.parentElement.tagName === 'SCRIPT' || node.parentElement.classList?.contains('highlight')) return;
+      const regex = new RegExp(`(${term})`, 'gi');
+      if (regex.test(node.textContent)) {
+        const span = document.createElement('span');
+        span.innerHTML = node.textContent.replace(regex, `<mark class="highlight" style="background:#fbbf24;color:#000;border-radius:4px;padding:0 2px;">$1</mark>`);
+        node.parentNode.replaceChild(span, node);
+        const section = span.closest('.chapter, .bio-card, p');
+        if (section && !matches.includes(section)) matches.push(section);
+      }
+    });
+    if (matches.length && resultsDiv) {
+      resultsDiv.style.display = 'block';
+      matches.slice(0, 8).forEach((sec, idx) => {
+        const li = document.createElement('li');
+        li.textContent = (sec.classList.contains('chapter') ? sec.querySelector('h2')?.textContent : sec.textContent.slice(0, 60)) || `نتيجة ${idx+1}`;
+        li.addEventListener('click', () => { sec.scrollIntoView({ behavior: 'smooth', block: 'center' }); resultsDiv.style.display = 'none'; });
+        resultsDiv.appendChild(li);
+      });
+    }
+  }
+  if (searchBtn) { searchBtn.addEventListener('click', performSearch); searchInput.addEventListener('keypress', e => { if (e.key === 'Enter') performSearch(); }); }
+
+  // Quiz Helper
+  function buildQuiz(containerId, questions) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    let html = '';
+    questions.forEach((item, qi) => {
+      html += `<div class="quiz-question">${qi+1}. ${item.q}</div><div class="quiz-options">`;
+      item.options.forEach((opt, oi) => {
+        html += `<label><input type="radio" name="${containerId}_${qi}" value="${oi}"> ${opt}</label>`;
+      });
+      html += `</div>`;
+    });
+    container.innerHTML = html;
+  }
+  function checkQuiz(questions, containerId, feedbackId) {
+    let score = 0;
+    questions.forEach((item, qi) => {
+      const selected = document.querySelector(`input[name="${containerId}_${qi}"]:checked`);
+      if (selected && parseInt(selected.value) === item.correct) score++;
+    });
+    const feedback = document.getElementById(feedbackId);
+    if (feedback) {
+      feedback.textContent = `نتيجتك: ${score} / ${questions.length}`;
+      if (score === questions.length) feedback.textContent += ' 🏆 ممتاز!';
+      else if (score >= questions.length * 0.7) feedback.textContent += ' 👍 جيد جداً!';
+      else feedback.textContent += ' 📚 راجع المادة مرة ثانية.';
+    }
+  }
+
+  // ========== Quiz 1: الاتزان ==========
+  const quiz1Questions = [
+    {q:'ماذا يحدث لقيمة Kc عند رفع درجة الحرارة في تفاعل ماص للحرارة؟', options:['تقل','تزيد','لا تتغير','تصبح صفراً'], correct:1},
+    {q:'إذا كان Kc > 1، فهذا يعني أن:', options:['المتفاعلات أكثر من النواتج','النواتج أكثر من المتفاعلات','التفاعل لم يصل للاتزان','التفاعل غير انعكاسي'], correct:1},
+    {q:'ماذا يفعل العامل الحفاز في نظام الاتزان؟', options:['يزيد من قيمة Kc','يقل من قيمة Kc','يسرع الوصول للاتزان فقط','يحرك الاتزان للأمام'], correct:2},
+    {q:'زيادة الضغط تحرك الاتزان في اتجاه:', options:['زيادة عدد مولات الغازات','تقليل عدد مولات الغازات','النواتج دائماً','المتفاعلات دائماً'], correct:1},
+    {q:'pH محلول متعادل عند 25 درجة مئوية يساوي:', options:['0','7','14','1'], correct:1},
+    {q:'ملح حمض ضعيف + قاعدة قوية (مثل CH₃COONa) يعطي محلولاً:', options:['حامضياً (pH < 7)','قاعدياً (pH > 7)','متعادلاً (pH = 7)','يعتمد على التركيز'], correct:1},
+    {q:'Ksp لملح ثنائي الأيون (مثل AgCl) بدرجة إذابة x يساوي:', options:['x','x²','4x³','2x'], correct:1},
+    {q:'قيمة Kw للماء عند 25°م:', options:['10⁻⁷','10⁻¹⁴','10⁻¹⁰','10⁻⁴'], correct:1},
+    {q:'في قانون لوشاتيليه، سحب أحد النواتج من الوعاء يحرك الاتزان:', options:['في الاتجاه العكسي','في الاتجاه الطردي','لا يؤثر على الاتزان','يوقف التفاعل'], correct:1},
+    {q:'الاختلاف بين درجة الإذابة (x) وحاصل الإذابة (Ksp):', options:['لا يوجد اختلاف','x هو كمية (تتغير بالتركيز), Ksp ثابت لا يتغير بالتركيز','Ksp يتغير مع تركيز الملح','x ثابت دائماً'], correct:1}
+  ];
+  buildQuiz('quiz1', quiz1Questions);
+  const checkBtn1 = document.getElementById('checkQuiz1');
+  if (checkBtn1) checkBtn1.addEventListener('click', () => checkQuiz(quiz1Questions, 'quiz1', 'quiz1Feedback'));
+
+  // ========== Quiz 2: التحليل الكيميائي ==========
+  const quiz2Questions = [
+    {q:'الكاشف المستخدم للكشف عن الكربونات (CO₃²⁻):', options:['BaCl₂','H₂SO₄ المركز','HCl المخفف','NH₄OH'], correct:2},
+    {q:'ما الغاز المتصاعد عند إضافة HCl المخفف إلى كبريتيد الصوديوم؟', options:['CO₂','SO₂','H₂S','NO₂'], correct:2},
+    {q:'راسب كبريتات الباريوم (BaSO₄) يتميز بأنه:', options:['يذوب في HCl','يذوب في الأحماض القوية','لا يذوب في HCl','أبيض يذوب في NaOH'], correct:2},
+    {q:'الكاشف المستخدم للكشف عن الكاتيونات في المجموعة الثالثة (Al, Fe):', options:['HCl المخفف','H₂S','NH₄OH','BaCl₂'], correct:2},
+    {q:'يعطي الحديد ǁ (Fe²⁺) مع NH₄OH راسباً:', options:['أبيض جيلاتيني','بني محمر','أبيض مخضر','أصفر'], correct:2},
+    {q:'في معادلة المعايرة Mₐ × Vₐ / nₐ = Mb × Vb / nb، ماذا يرمز n؟', options:['عدد مولات الماء','عدد المولات من المعادلة الموزونة','تركيز المحلول','درجة الحرارة'], correct:1},
+    {q:'الكشف عن Ca²⁺ يعطي لهباً لونه:', options:['أخضر','برتقالي','أحمر طوبي','أزرق'], correct:2},
+    {q:'يتصاعد غاز NO₂ البني المحمر عند تسخين الملح مع H₂SO₄ المركز في حالة وجود:', options:['كلوريد (Cl⁻)','نيترات (NO₃⁻)','فوسفات (PO₄³⁻)','كبريتيت (SO₃²⁻)'], correct:1},
+    {q:'الفرق بين التحليل الوصفي والتحليل الكمي:', options:['لا فرق بينهما','الوصفي يحدد ما هي المادة، الكمي يحدد كميتها','الكمي أسهل من الوصفي','الوصفي يستخدم الأرقام والكمي يستخدم الكواشف'], correct:1},
+    {q:'في طريقة الترسيب (التحليل الكتلي)، ما الذي يُرشح ويُحرق ويُوزن؟', options:['المحلول','الراسب','الكاشف','المذيب'], correct:1}
+  ];
+  buildQuiz('quiz2', quiz2Questions);
+  const checkBtn2 = document.getElementById('checkQuiz2');
+  if (checkBtn2) checkBtn2.addEventListener('click', () => checkQuiz(quiz2Questions, 'quiz2', 'quiz2Feedback'));
+
+
+
+
+// ========== Quiz Transition: العناصر الانتقالية ==========
+const quizTransitionQuestions = [
+  {q:'أي من العناصر التالية يُستخدم في صناعة زنبركات السيارات (المساعدين)؟', options:['التيتانيوم','الفاناديوم','الكروم','المنجنيز'], correct:1},
+  {q:'ما سبب ثبات أنصاف أقطار الذرات من الكروم حتى النحاس؟', options:['زيادة الشحنة النووية فقط','زيادة التنافر بين إلكترونات d فقط','وجود عاملين متضادين: زيادة الشحنة وزيادة التنافر','لا يوجد سبب محدد'], correct:2},
+  {q:'أي من التوزيعات الإلكترونية التالية يمثل التوزيع الفعلي لعنصر الكروم (Cr)؟', options:['[Ar] 4s² 3d⁴','[Ar] 4s¹ 3d⁵','[Ar] 4s² 3d⁵','[Ar] 4s⁰ 3d⁶'], correct:1},
+  {q:'عند تكوين أيون Fe²⁺ من ذرة الحديد، ما الترتيب الصحيح لفقد الإلكترونات؟', options:['يفقد من 3d أولاً ثم 4s','يفقد من 4s أولاً ثم 3d','يفقد من 4s فقط','يفقد من 3d فقط'], correct:1},
+  {q:'سبيكة الحديد مع الكربون (الصلب) تُصنف ضمن أي نوع من السبائك؟', options:['استبدالية','بين فلزية','إنترستيشيال','سبيكة ذهبية'], correct:2},
+  {q:'ما هو العامل المختزل الأساسي في الفرن العالي (Blast Furnace)؟', options:['الغاز الطبيعي (CH₄)','الهيدروجين (H₂)','أول أكسيد الكربون (CO)','فحم الكوك (C)'], correct:2},
+  {q:'أي من أيونات العناصر التالية يكون عديم اللون في المحلول؟', options:['Fe²⁺','Cu²⁺','Zn²⁺','Ni²⁺'], correct:2},
+  {q:'ما استخدام سبيكة (ألومنيوم + منجنيز)؟', options:['صناعة طائرات الميغ','صناعة علب المشروبات الغازية','صناعة زنبركات السيارات','طلاء الفلزات'], correct:1},
+  {q:'ما الهدف الأساسي من عملية "التحميص" في تجهيز خام الحديد؟', options:['تكسير الخام','ترسيب الشوائب','رفع نسبة الحديد وتحويل الشوائب لغازات','تبريد الخام'], correct:2},
+  {q:'إذا كان أيون فلز انتقالي يحتوي على توزيع إلكتروني d⁰، فماذا نتوقع بالنسبة للون محله؟', options:['ملون','غير ملون','أخضر','أحمر'], correct:1}
+];
+buildQuiz('quizTransition', quizTransitionQuestions);
+const checkQuizTransition = document.getElementById('checkQuizTransition');
+if (checkQuizTransition) checkQuizTransition.addEventListener('click', () => checkQuiz(quizTransitionQuestions, 'quizTransition', 'quizTransitionFeedback'));
+  // ========== Quiz 3: الكيمياء الكهربية ==========
+  const quiz3Questions = [
+    {q:'في الخلية الجلفانية، أي القطبين يحدث عنده الأكسدة؟', options:['الكاثود','الأنود','كلاهما','لا أحد منهما'], correct:1},
+    {q:'إذا كانت قيمة emf للخلية موجبة (+)، فهذا يعني أن:', options:['التفاعل غير تلقائي','الخلية إلكتروليتية','التفاعل تلقائي والخلية جلفانية','لا يمكن تحديد ذلك'], correct:2},
+    {q:'قيمة 1 فاراداي تساوي:', options:['9650 كولوم','96500 كولوم','965 كولوم','96.5 كولوم'], correct:1},
+    {q:'في بطارية الرصاص الحامضي (بطارية السيارة)، الإلكتروليت هو:', options:['KOH','NaOH','H₂SO₄','HCl'], correct:2},
+    {q:'عند تنقية النحاس بالتحليل الكهربي، الكاثود يكون من:', options:['النحاس النقي','النحاس غير النقي','الرصاص','الزنك'], correct:0},
+    {q:'الغرض من القنطرة الملحية في خلية دانيال:', options:['نقل الإلكترونات بين الخليتين','معادلة الشحنات وإتمام الدائرة الكهربية','توليد الكهرباء','منع تدفق الأيونات'], correct:1},
+    {q:'في خلية دانيال، ما الذي يحدث لكتلة لوح النحاس (الكاثود) مع مرور الوقت؟', options:['تقل','تزيد','تثبت','تتحول لمسحوق'], correct:1},
+    {q:'العنصر الأعلى في سلسلة الجهود الكهربية يكون:', options:['أصعب تأكسداً وأسهل اختزالاً','أسهل تأكسداً وأصعب اختزالاً','محايداً كيميائياً','نبيلاً لا يتفاعل'], correct:1},
+    {q:'قوة الدافعة الكهربية لخلية الوقود (Fuel Cell) تساوي تقريباً:', options:['1.35 V','2 V','1.23 V','3.7 V'], correct:2},
+    {q:'ما العنصر المستخدم في "الطلاء الجلفاني" لحماية الحديد من الصدأ؟', options:['النحاس','الرصاص','الزنك','القصدير'], correct:2}
+  ];
+  buildQuiz('quiz3', quiz3Questions);
+  const checkBtn3 = document.getElementById('checkQuiz3');
+  if (checkBtn3) checkBtn3.addEventListener('click', () => checkQuiz(quiz3Questions, 'quiz3', 'quiz3Feedback'));
+
+})();
+
+</script>
+<script>
+function playMySound(id) {
+    var audio = document.getElementById(id);
+    if (audio) {
+        audio.currentTime = 0; // للبدء من جديد عند تكرار الضغط
+        audio.play();
+    }
+}
+</script>
+</body>
+</html>
+
+
